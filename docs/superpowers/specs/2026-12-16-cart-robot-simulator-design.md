@@ -129,30 +129,38 @@ Python with FastAPI. **[call]** Questions are limited to 200 characters. The web
 **Direction [call]:** a clean scale model of a store in daylight, with matte shelves and soft shadows. Labels look like shelf-edge tags. Color is kept for what the cart senses and plans: the scanner, the shopper it follows and the path. The dark theme is the same store after closing. Controls follow the new style of the other two sites, including styled menus.
 
 ```text
-Desktop
+Desktop: the store fills the window, and the controls float over it
 +------------------------------------------------------------------+
-| Cart Robot Simulator     [Store] [Camera] [Results]           ☾  |
-+---------------------------------------------+--------------------+
-|                                             | FOLLOWING   94%    |
-|        3D store, shopper and cart           | 1.3 m behind you   |
-|        scan rays, path, person boxes        | Driver [A*      v] |
-|                                             | Crowd  [Normal  v] |
-|  +-----------+                              |--------------------|
-|  | cart's    |                              | Shopping list      |
-|  | camera    |                              | [x] Rice    aisle 3|
-|  +-----------+                              | [ ] Lentils aisle 4|
-+---------------------------------------------+--------------------+
-| Walk: arrow keys or tap the floor  | [Pause] [Try the others]    |
+| Cart Robot Simulator                [Store] [Camera] [Results] ☾ |
+|                                                                  |
+| +-----------------+                         +------------------+ |
+| | FOLLOWING   94% |                         | Shopping list    | |
+| | 1.3 m behind    |      3D store,          | [x] Rice     3   | |
+| +-----------------+      shopper and cart,  | [ ] Lentils  4   | |
+|                          scan rays, path,   | Ask for a recipe | |
+| +-----------------+      person boxes       +------------------+ |
+| | cart's camera   |                                              |
+| +-----------------+                                              |
+|      ( Driver: A* v )  ( Crowd: Normal v )  ( Pause )  ( Compare )|
 +------------------------------------------------------------------+
 ```
 
-On tablets the panel folds to the right edge. On phones the store fills the top, with a thumb stick, and the panel becomes a sheet at the bottom.
+On tablets the list folds to the right edge. On phones the store still fills the screen, with a thumb stick, and the list becomes a sheet at the bottom. Controls never cover the shopper or the cart, and any panel can be hidden.
+
+**Immersion [call]:**
+
+- The page opens inside the store. The camera glides down from above to behind the shopper in about 2 seconds, and any key or tap skips it.
+- Changing the view, the driver or the time of day moves smoothly instead of cutting. The store lights dim when the dark theme is chosen.
+- The scanner sweeps across shelves and people, and the planned path draws itself ahead of the cart.
+- Picking an item, losing the shopper and finding them again each have a short, distinct movement. There is no screen shake.
+- Panels are solid enough to read over any part of the store. Contrast is tested against the brightest and darkest views.
+- Extra effects lower themselves when frames run slow, so the frame budget comes first.
 
 - **First visit:** a shopper walks by itself within two seconds, so the page is never still. Any key or tap takes over.
 - **Views:** behind the shopper, from above, and from the cart. What the cart senses can be switched on and off.
 - **Results page:** how each driver did, including where the learned one fails, with links to those runs. These links replay the recorded movements, so a failure always shows as it happened. **[call]**
 - **States:** no WebGL, model loading, camera refused, no person found, shopper lost, server waking, AI busy and offline each have a message.
-- WCAG AA in both themes. Everything works from the keyboard, and the status is also given in words. With reduced motion, the demo waits and the view does not swing.
+- WCAG AA in both themes. Everything works from the keyboard, and the status is also given in words. With reduced motion, the demo waits, the opening glide is skipped and the view does not swing.
 
 The website is React, TypeScript and Vite. The 3D view uses Three.js with WebGL, which works on more devices than WebGPU. Three.js users also report WebGPU as slower in scenes with many objects. **[call]** The store and people are built in code, so there are no third-party models to license.
 
@@ -210,7 +218,19 @@ No accounts, cookies or visitor analytics. Video is handled on the device, and a
 
 ## Tools by stage
 
-- **Plan:** `superpowers:writing-plans`. **Build:** `test-driven-development`, with `impeccable` for the interface and `dataviz` for charts.
+- **Plan:** `superpowers:writing-plans`. **Build:** `test-driven-development`, with `dataviz` for charts.
+- **Interface:** `impeccable` leads and settles any conflict. These skills, found with `find-skills`, support it:
+
+| Skill | Source | License | Used for |
+|---|---|---|---|
+| `threejs-aaa-graphics-builder` | majidmanzarpour/threejs-game-skills | MIT | Shelf, product and cart models, materials, and scoring screenshots |
+| `threejs-game-ui-designer` | majidmanzarpour/threejs-game-skills | MIT | Controls over the 3D view, and touch controls |
+| `threejs-debug-profiler` | majidmanzarpour/threejs-game-skills | MIT | Finding rendering faults and slow frames |
+| `threejs-lighting` | CloudAI-X/threejs-skills | MIT | Daylight and after-closing light, and shadows |
+| `threejs-performance` | CloudAI-X/threejs-skills | MIT | Keeping a busy store within the frame budget |
+| `motion-design` | LottieFiles/motion-design-skill | MIT | Timing of camera moves and control feedback |
+
+- These are installed on the owner's machine for this project only, at a fixed version, and stay out of the public repo. Their image and 3D generators are not used, because those need paid keys.
 - **Verify:** Playwright, `code-review`, `security-review`, and one fresh final reviewer.
 
 ## Done when
