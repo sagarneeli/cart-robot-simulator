@@ -78,7 +78,7 @@ The [walk sets](walks/README.md) explain how stores are kept apart between train
 
 ## Speed
 
-Measured on an Apple M1: frame times in the browser on 2026-12-16, the decision bench natively, and the rest against the Compose containers on 2026-12-17.
+Measured on an Apple M1: frame times in the browser, the decision bench natively, and the rest against the Compose containers on 2026-12-17.
 
 | Measure | Result | Target |
 |---|---|---|
