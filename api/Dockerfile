@@ -10,7 +10,11 @@ COPY api/assistant ./assistant
 RUN uv sync --locked --no-dev --no-editable
 
 FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
-RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
+# Debian publishes security fixes faster than the base image is rebuilt. pip is not needed to
+# run the app, and it carries its own copies of urllib3 and msgpack.
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/* \
+    && rm -rf /usr/local/lib/python3.13/site-packages/pip* /usr/local/lib/python3.13/ensurepip /usr/local/bin/pip* \
+    && useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
 COPY catalog/store.json /app/catalog/store.json

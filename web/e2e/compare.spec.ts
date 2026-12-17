@@ -40,7 +40,7 @@ test("each driver finishes a 20-second walk, on the same walk, with the page sti
   expect(result.frames).toBeGreaterThan((result.took / 1000) * 20);
 });
 
-test("compare on your walk shows each driver's path and numbers", async ({ page }) => {
+test("compare on your walk shows each driver's path and numbers @speed", async ({ page }) => {
   await page.goto("/");
   await expect.poll(() => tick(page)).toBeGreaterThan(150);
   await page.getByRole("button", { name: "Compare" }).click();

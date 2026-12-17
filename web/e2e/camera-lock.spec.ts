@@ -7,7 +7,7 @@ const clip = fileURLToPath(new URL("fixtures/two-people.mjpeg", import.meta.url)
 test.use({ launchOptions: { args: [...fake, `--use-file-for-fake-video-capture=${clip}`] }, permissions: ["camera"] });
 
 test.describe("with a recorded clip of two people", () => {
-  test("keeps the lock when a second person walks through", async ({ page }, info) => {
+  test("keeps the lock when a second person walks through @speed", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "one run is enough");
     test.setTimeout(90_000);
     await start(page);

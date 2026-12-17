@@ -136,7 +136,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: docker compose up --no-build --wait
-      - run: npx playwright test --project=${{ matrix.size }}
+      - run: npx playwright test --project=${{ matrix.size }} --grep-invert @speed
+        working-directory: web
+        env:
+          BASE_URL: http://localhost:3000
+          THEME: ${{ matrix.theme }}
+      # Two processors and no graphics card: tests that depend on speed run alone.
+      - name: Speed-dependent journeys, measured alone
+        run: npx playwright test --project=${{ matrix.size }} --grep @speed --workers=1
         working-directory: web
         env:
           BASE_URL: http://localhost:3000

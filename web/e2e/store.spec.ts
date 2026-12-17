@@ -10,7 +10,7 @@ async function cartAt(page: Page) {
   return (await page.getByTestId("store").getAttribute("data-cart")) ?? "";
 }
 
-test("the store moves within two seconds", async ({ page }) => {
+test("the store moves within two seconds @speed", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("img", { name: /3D store/ })).toBeVisible();
   await expect.poll(() => tick(page), { timeout: 2000 }).toBeGreaterThan(0);
