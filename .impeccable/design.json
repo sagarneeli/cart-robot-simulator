@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T16:18:11.901Z",
+  "title": "Design System: Cart Robot Simulator",
+  "extensions": {
+    "colorMeta": {
+      "stockroom-concrete": {
+        "role": "neutral",
+        "displayName": "Stockroom Concrete",
+        "purpose": "Light page and the 3D scene background/fog: the pale warm concrete the model sits on.",
+        "canonical": "#e6e2da",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 84.6)",
+          "oklch(26.4% 0.007 84.6)",
+          "oklch(37.9% 0.009 84.6)",
+          "oklch(49.3% 0.010 84.6)",
+          "oklch(60.7% 0.012 84.6)",
+          "oklch(72.1% 0.010 84.6)",
+          "oklch(83.6% 0.008 84.6)",
+          "oklch(95.0% 0.007 84.6)"
+        ]
+      },
+      "price-ink": {
+        "role": "neutral",
+        "displayName": "Price Ink",
+        "purpose": "Primary text, active-tab underline, the primary button border and the thumb-stick knob in the daylight store.",
+        "canonical": "#1c2329",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 244.3)",
+          "oklch(26.4% 0.009 244.3)",
+          "oklch(37.9% 0.011 244.3)",
+          "oklch(49.3% 0.013 244.3)",
+          "oklch(60.7% 0.015 244.3)",
+          "oklch(72.1% 0.013 244.3)",
+          "oklch(83.6% 0.011 244.3)",
+          "oklch(95.0% 0.009 244.3)"
+        ]
+      },
+      "faded-ink": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "purpose": "Secondary text: field labels, units, hints, idle tabs, the select chevron stroke.",
+        "canonical": "#4b545d",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 248.3)",
+          "oklch(26.4% 0.011 248.3)",
+          "oklch(37.9% 0.014 248.3)",
+          "oklch(49.3% 0.016 248.3)",
+          "oklch(60.7% 0.019 248.3)",
+          "oklch(72.1% 0.016 248.3)",
+          "oklch(83.6% 0.014 248.3)",
+          "oklch(95.0% 0.011 248.3)"
+        ]
+      },
+      "tag-card": {
+        "role": "neutral",
+        "displayName": "Tag Card",
+        "purpose": "Opaque shelf-tag stock: open select lists, hover fill, the stick base. Tags themselves use it at 96% alpha.",
+        "canonical": "#f8f6f1",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 88.6)",
+          "oklch(26.4% 0.004 88.6)",
+          "oklch(37.9% 0.005 88.6)",
+          "oklch(49.3% 0.006 88.6)",
+          "oklch(60.7% 0.007 88.6)",
+          "oklch(72.1% 0.006 88.6)",
+          "oklch(83.6% 0.005 88.6)",
+          "oklch(95.0% 0.004 88.6)"
+        ]
+      },
+      "tag-hairline": {
+        "role": "neutral",
+        "displayName": "Tag Hairline",
+        "purpose": "The 1px edge of every tag and control, the punched hole rim and the dashed meta rule.",
+        "canonical": "#d3ccbf",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 83.1)",
+          "oklch(26.4% 0.012 83.1)",
+          "oklch(37.9% 0.014 83.1)",
+          "oklch(49.3% 0.017 83.1)",
+          "oklch(60.7% 0.019 83.1)",
+          "oklch(72.1% 0.017 83.1)",
+          "oklch(83.6% 0.014 83.1)",
+          "oklch(95.0% 0.011 83.1)"
+        ]
+      },
+      "scan-teal": {
+        "role": "primary",
+        "displayName": "Scan Teal",
+        "purpose": "The scanner. In the UI: the following-state dot, the pressed Sensing button and the option checkmark.",
+        "canonical": "#148c89",
+        "tonalRamp": [
+          "oklch(15.0% 0.046 192.1)",
+          "oklch(26.4% 0.058 192.1)",
+          "oklch(37.9% 0.071 192.1)",
+          "oklch(49.3% 0.084 192.1)",
+          "oklch(60.7% 0.095 192.1)",
+          "oklch(72.1% 0.082 192.1)",
+          "oklch(83.6% 0.069 192.1)",
+          "oklch(95.0% 0.057 192.1)"
+        ]
+      },
+      "lock-marigold": {
+        "role": "secondary",
+        "displayName": "Lock Marigold",
+        "purpose": "The tracked shopper. In the UI: the looking-state dot (blinking).",
+        "canonical": "#d29412",
+        "tonalRamp": [
+          "oklch(15.0% 0.069 77.9)",
+          "oklch(26.4% 0.088 77.9)",
+          "oklch(37.9% 0.107 77.9)",
+          "oklch(49.3% 0.126 77.9)",
+          "oklch(60.7% 0.143 77.9)",
+          "oklch(72.1% 0.124 77.9)",
+          "oklch(83.6% 0.105 77.9)",
+          "oklch(95.0% 0.085 77.9)"
+        ]
+      },
+      "path-cobalt": {
+        "role": "tertiary",
+        "displayName": "Path Cobalt",
+        "purpose": "The planned path (same value in UI and 3D); also the focus ring and text selection tint.",
+        "canonical": "#2f5bd3",
+        "tonalRamp": [
+          "oklch(15.0% 0.091 265.0)",
+          "oklch(26.4% 0.117 265.0)",
+          "oklch(37.9% 0.142 265.0)",
+          "oklch(49.3% 0.168 265.0)",
+          "oklch(60.7% 0.190 265.0)",
+          "oklch(72.1% 0.164 265.0)",
+          "oklch(83.6% 0.139 265.0)",
+          "oklch(95.0% 0.113 265.0)"
+        ]
+      },
+      "stop-brick": {
+        "role": "tertiary",
+        "displayName": "Stop Brick",
+        "purpose": "Lost state dot and, in 3D, the cart band during a safety stop.",
+        "canonical": "#c24a2f",
+        "tonalRamp": [
+          "oklch(15.0% 0.076 34.2)",
+          "oklch(26.4% 0.097 34.2)",
+          "oklch(37.9% 0.118 34.2)",
+          "oklch(49.3% 0.140 34.2)",
+          "oklch(60.7% 0.158 34.2)",
+          "oklch(72.1% 0.137 34.2)",
+          "oklch(83.6% 0.116 34.2)",
+          "oklch(95.0% 0.094 34.2)"
+        ]
+      },
+      "after-hours-floor": {
+        "role": "neutral",
+        "displayName": "After-Hours Floor",
+        "purpose": "Dark page and scene background.",
+        "canonical": "#12161c",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 258.4)",
+          "oklch(26.4% 0.008 258.4)",
+          "oklch(37.9% 0.010 258.4)",
+          "oklch(49.3% 0.012 258.4)",
+          "oklch(60.7% 0.013 258.4)",
+          "oklch(72.1% 0.012 258.4)",
+          "oklch(83.6% 0.010 258.4)",
+          "oklch(95.0% 0.008 258.4)"
+        ]
+      },
+      "after-hours-ink": {
+        "role": "neutral",
+        "displayName": "Warm White Ink",
+        "purpose": "Dark theme text.",
+        "canonical": "#f2eee6",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 84.6)",
+          "oklch(26.4% 0.007 84.6)",
+          "oklch(37.9% 0.009 84.6)",
+          "oklch(49.3% 0.010 84.6)",
+          "oklch(60.7% 0.011 84.6)",
+          "oklch(72.1% 0.010 84.6)",
+          "oklch(83.6% 0.008 84.6)",
+          "oklch(95.0% 0.007 84.6)"
+        ]
+      },
+      "after-hours-faded-ink": {
+        "role": "neutral",
+        "displayName": "Warm Grey Ink",
+        "purpose": "Dark theme secondary text and chevron.",
+        "canonical": "#b9b4aa",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 84.6)",
+          "oklch(26.4% 0.009 84.6)",
+          "oklch(37.9% 0.011 84.6)",
+          "oklch(49.3% 0.013 84.6)",
+          "oklch(60.7% 0.015 84.6)",
+          "oklch(72.1% 0.013 84.6)",
+          "oklch(83.6% 0.011 84.6)",
+          "oklch(95.0% 0.009 84.6)"
+        ]
+      },
+      "graphite-tag": {
+        "role": "neutral",
+        "displayName": "Graphite Tag",
+        "purpose": "Dark theme tag stock (95% alpha on tags).",
+        "canonical": "#1b2027",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 256.8)",
+          "oklch(26.4% 0.009 256.8)",
+          "oklch(37.9% 0.011 256.8)",
+          "oklch(49.3% 0.013 256.8)",
+          "oklch(60.7% 0.015 256.8)",
+          "oklch(72.1% 0.013 256.8)",
+          "oklch(83.6% 0.011 256.8)",
+          "oklch(95.0% 0.009 256.8)"
+        ]
+      },
+      "graphite-hairline": {
+        "role": "neutral",
+        "displayName": "Graphite Hairline",
+        "purpose": "Dark theme tag edge and hole rim.",
+        "canonical": "#3b444e",
+        "tonalRamp": [
+          "oklch(15.0% 0.010 251.1)",
+          "oklch(26.4% 0.013 251.1)",
+          "oklch(37.9% 0.015 251.1)",
+          "oklch(49.3% 0.018 251.1)",
+          "oklch(60.7% 0.021 251.1)",
+          "oklch(72.1% 0.018 251.1)",
+          "oklch(83.6% 0.015 251.1)",
+          "oklch(95.0% 0.012 251.1)"
+        ]
+      },
+      "scan-teal-night": {
+        "role": "primary",
+        "displayName": "Scan Teal, after hours",
+        "purpose": "Lifted scan teal for UI contrast on graphite.",
+        "canonical": "#38c2bf",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 192.8)",
+          "oklch(26.4% 0.069 192.8)",
+          "oklch(37.9% 0.085 192.8)",
+          "oklch(49.3% 0.100 192.8)",
+          "oklch(60.7% 0.113 192.8)",
+          "oklch(72.1% 0.098 192.8)",
+          "oklch(83.6% 0.083 192.8)",
+          "oklch(95.0% 0.068 192.8)"
+        ]
+      },
+      "lock-marigold-night": {
+        "role": "secondary",
+        "displayName": "Lock Marigold, after hours",
+        "purpose": "Lifted marigold for UI contrast on graphite.",
+        "canonical": "#f0b43a",
+        "tonalRamp": [
+          "oklch(15.0% 0.070 80.8)",
+          "oklch(26.4% 0.090 80.8)",
+          "oklch(37.9% 0.110 80.8)",
+          "oklch(49.3% 0.130 80.8)",
+          "oklch(60.7% 0.147 80.8)",
+          "oklch(72.1% 0.127 80.8)",
+          "oklch(83.6% 0.107 80.8)",
+          "oklch(95.0% 0.088 80.8)"
+        ]
+      },
+      "path-cobalt-night": {
+        "role": "tertiary",
+        "displayName": "Path Cobalt, after hours",
+        "purpose": "Lifted cobalt for UI on graphite.",
+        "canonical": "#7f9cff",
+        "tonalRamp": [
+          "oklch(15.0% 0.070 270.0)",
+          "oklch(26.4% 0.090 270.0)",
+          "oklch(37.9% 0.110 270.0)",
+          "oklch(49.3% 0.130 270.0)",
+          "oklch(60.7% 0.147 270.0)",
+          "oklch(72.1% 0.127 270.0)",
+          "oklch(83.6% 0.107 270.0)",
+          "oklch(95.0% 0.088 270.0)"
+        ]
+      },
+      "stop-brick-night": {
+        "role": "tertiary",
+        "displayName": "Stop Brick, after hours",
+        "purpose": "Lifted brick for UI on graphite.",
+        "canonical": "#ff8a6b",
+        "tonalRamp": [
+          "oklch(15.0% 0.071 35.8)",
+          "oklch(26.4% 0.091 35.8)",
+          "oklch(37.9% 0.111 35.8)",
+          "oklch(49.3% 0.130 35.8)",
+          "oklch(60.7% 0.148 35.8)",
+          "oklch(72.1% 0.128 35.8)",
+          "oklch(83.6% 0.108 35.8)",
+          "oklch(95.0% 0.088 35.8)"
+        ]
+      },
+      "focus-cobalt-night": {
+        "role": "tertiary",
+        "displayName": "Focus Cobalt, after hours",
+        "purpose": "Dark theme focus ring.",
+        "canonical": "#9db2ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 271.9)",
+          "oklch(26.4% 0.069 271.9)",
+          "oklch(37.9% 0.084 271.9)",
+          "oklch(49.3% 0.099 271.9)",
+          "oklch(60.7% 0.112 271.9)",
+          "oklch(72.1% 0.097 271.9)",
+          "oklch(83.6% 0.082 271.9)",
+          "oklch(95.0% 0.067 271.9)"
+        ]
+      },
+      "scene-scan": {
+        "role": "primary",
+        "displayName": "Scene Scan Teal",
+        "purpose": "3D only: scan rays, hit points and the cart band while following. Same in both themes.",
+        "canonical": "#1aa6a3",
+        "tonalRamp": [
+          "oklch(15.0% 0.051 192.5)",
+          "oklch(26.4% 0.066 192.5)",
+          "oklch(37.9% 0.080 192.5)",
+          "oklch(49.3% 0.095 192.5)",
+          "oklch(60.7% 0.107 192.5)",
+          "oklch(72.1% 0.093 192.5)",
+          "oklch(83.6% 0.079 192.5)",
+          "oklch(95.0% 0.064 192.5)"
+        ]
+      },
+      "scene-lock": {
+        "role": "secondary",
+        "displayName": "Scene Lock Marigold",
+        "purpose": "3D only: the lock box and ground ring around the tracked shopper.",
+        "canonical": "#e2a11b",
+        "tonalRamp": [
+          "oklch(15.0% 0.072 78.4)",
+          "oklch(26.4% 0.092 78.4)",
+          "oklch(37.9% 0.112 78.4)",
+          "oklch(49.3% 0.132 78.4)",
+          "oklch(60.7% 0.150 78.4)",
+          "oklch(72.1% 0.130 78.4)",
+          "oklch(83.6% 0.109 78.4)",
+          "oklch(95.0% 0.089 78.4)"
+        ]
+      },
+      "scene-stop": {
+        "role": "tertiary",
+        "displayName": "Scene Stop Brick",
+        "purpose": "3D only: the cart band during a safety stop.",
+        "canonical": "#d0583e",
+        "tonalRamp": [
+          "oklch(15.0% 0.075 33.8)",
+          "oklch(26.4% 0.096 33.8)",
+          "oklch(37.9% 0.117 33.8)",
+          "oklch(49.3% 0.138 33.8)",
+          "oklch(60.7% 0.157 33.8)",
+          "oklch(72.1% 0.135 33.8)",
+          "oklch(83.6% 0.114 33.8)",
+          "oklch(95.0% 0.093 33.8)"
+        ]
+      },
+      "model-grey": {
+        "role": "neutral",
+        "displayName": "Model Grey",
+        "purpose": "3D only: the grey every person's clothing and hair is pulled 62% toward, like a painted scale-model figure.",
+        "canonical": "#b9b3a8",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 82.8)",
+          "oklch(26.4% 0.010 82.8)",
+          "oklch(37.9% 0.012 82.8)",
+          "oklch(49.3% 0.015 82.8)",
+          "oklch(60.7% 0.017 82.8)",
+          "oklch(72.1% 0.014 82.8)",
+          "oklch(83.6% 0.012 82.8)",
+          "oklch(95.0% 0.010 82.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Price Figure",
+        "purpose": "Distance to the shopper; tabular, 34px on phones."
+      },
+      "headline": {
+        "displayName": "Notice Headline",
+        "purpose": "Titles of notice tags."
+      },
+      "title": {
+        "displayName": "Wordmark",
+        "purpose": "Cart Robot Simulator wordmark; 16px on phones."
+      },
+      "body": {
+        "displayName": "Tag Body",
+        "purpose": "Tag text, menu values, buttons; hints at 14px."
+      },
+      "figure-small": {
+        "displayName": "Small Figure",
+        "purpose": "Confidence percentage."
+      },
+      "label-state": {
+        "displayName": "State Word",
+        "purpose": "One-word cart state beside the status dot."
+      },
+      "label": {
+        "displayName": "Field Label",
+        "purpose": "Names above menus and the camera tag; 11px on the phone rail."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag-lift",
+        "value": "drop-shadow(0 8px 18px var(--shadow)) drop-shadow(0 1px 2px var(--shadow))",
+        "purpose": "filter on HUD groups so the punched-hole silhouette casts."
+      },
+      {
+        "name": "stick-lift",
+        "value": "0 8px 18px var(--shadow)",
+        "purpose": "Thumb-stick base."
+      },
+      {
+        "name": "open-menu",
+        "value": "0 14px 30px var(--shadow)",
+        "purpose": "Customizable select picker."
+      },
+      {
+        "name": "shadow-colour",
+        "value": "light rgb(36 32 26 / 0.2); dark rgb(0 0 0 / 0.55)",
+        "purpose": "The --shadow token per theme."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every CSS transition; the scene uses the matching exponential ease-out."
+      },
+      {
+        "name": "theme-crossfade",
+        "value": "0.9s",
+        "purpose": "Page, tag and scene lighting change between day and after closing."
+      },
+      {
+        "name": "control-hover",
+        "value": "0.18s to 0.2s",
+        "purpose": "Buttons, selects, tabs, picker open."
+      },
+      {
+        "name": "state-dot",
+        "value": "0.4s; blink 1.2s while looking",
+        "purpose": "Status dot colour change."
+      },
+      {
+        "name": "opening-glide",
+        "value": "2.1s exponential ease-out",
+        "purpose": "From above the store to behind the shopper; skipped by any key or tap."
+      },
+      {
+        "name": "camera-follow",
+        "value": "exponential smoothing, rate 3.2/s (10/s from the cart)",
+        "purpose": "Camera never swings hard."
+      },
+      {
+        "name": "scan-sweep",
+        "value": "1.6 cycles/s",
+        "purpose": "Highlight sweeping across the scan fan."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions 0.01ms, animations none; scene: no glide, fixed heading, instant theme, even scan glow, whole paths, walk waits for Start",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 640px"
+      },
+      {
+        "name": "tablet-touch",
+        "value": "(pointer: coarse) and (min-width: 641px)"
+      },
+      {
+        "name": "portrait-camera",
+        "value": "aspect < 0.8: fov 58, behind distance 8.4"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Shelf-Edge Status Tag",
+      "kind": "card",
+      "refersTo": "shelf-tag",
+      "description": "Signature container: punched-hole price tag carrying the cart state, confidence and distance in tabular figures.",
+      "html": "<div class=\"ds-hud\"><section class=\"ds-tag ds-status\"><div class=\"ds-row\"><span class=\"ds-dot\"></span><span>Following</span><span class=\"ds-conf\">100%</span></div><div class=\"ds-measure\"><span class=\"ds-num\">1.8</span><span class=\"ds-unit\">m to the shopper</span></div><p class=\"ds-meta\"><span>Driver</span> A*</p></section></div>",
+      "css": ".ds-tag { position: relative; background: var(--tag, rgb(248 246 241 / 0.96)); color: var(--ink, #1c2329); border: 1px solid var(--tag-line, #d3ccbf); border-radius: 3px; padding: 10px 14px 12px 30px; mask: radial-gradient(circle 4.5px at 14px 19px, #0000 95%, #000 100%); font: 500 15px/1.35 var(--ui, 'Barlow Semi Condensed', system-ui, sans-serif); } .ds-tag::after { content: ''; position: absolute; left: 8.5px; top: 13.5px; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--tag-line, #d3ccbf); } .ds-hud { display: inline-block; filter: drop-shadow(0 8px 18px var(--shadow, rgb(36 32 26 / 0.2))) drop-shadow(0 1px 2px var(--shadow, rgb(36 32 26 / 0.2))); } .ds-status { width: 268px; } .ds-row { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--ui, 'Barlow Semi Condensed', sans-serif); letter-spacing: 0.08em; text-transform: uppercase; } .ds-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--scan, #148c89); box-shadow: 0 0 0 3px color-mix(in srgb, var(--scan, #148c89) 22%, transparent); } .ds-conf { margin-left: auto; font: 600 15px/1 var(--figures, 'Barlow Condensed', sans-serif); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink-2, #4b545d); } .ds-measure { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 2px; } .ds-num { font: 600 46px/0.95 var(--figures, 'Barlow Condensed', sans-serif); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; } .ds-unit { color: var(--ink-2, #4b545d); } .ds-meta { margin: 6px 0 0; padding-top: 8px; border-top: 1px dashed var(--tag-line, #d3ccbf); font-weight: 600; } .ds-meta span { color: var(--ink-2, #4b545d); font-weight: 500; margin-right: 4px; }"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Hairline outline button on a tag; icon plus text.",
+      "html": "<button class=\"ds-button\">Pause</button>",
+      "css": ".ds-button { font: 500 15px/1.2 var(--ui, 'Barlow Semi Condensed', system-ui, sans-serif); color: var(--ink, #1c2329); background: transparent; border: 1px solid var(--tag-line, #d3ccbf); border-radius: 3px; height: 38px; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s cubic-bezier(0.16,1,0.3,1); display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; } .ds-button:hover { background-color: var(--tag-hover, rgb(28 35 41 / 0.06)); } .ds-button:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sensing Toggle (pressed)",
+      "kind": "button",
+      "refersTo": "button-pressed",
+      "description": "The only teal control: it reports that the sensing layers are on.",
+      "html": "<button class=\"ds-toggle\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19.07 4.93A10 10 0 0 0 6.99 3.34\"/><path d=\"M4 6h.01\"/><path d=\"M2.29 9.62A10 10 0 1 0 21.31 8.35\"/><path d=\"M16.24 7.76A6 6 0 1 0 8.23 16.67\"/><path d=\"M12 18h.01\"/><path d=\"M17.99 11.66A6 6 0 0 1 15.77 16.67\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"m13.41 10.59 5.66-5.66\"/></svg> Sensing</button>",
+      "css": ".ds-toggle { font: 500 15px/1.2 var(--ui, 'Barlow Semi Condensed', system-ui, sans-serif); color: var(--ink, #1c2329); background: transparent; border: 1px solid var(--tag-line, #d3ccbf); border-radius: 3px; height: 38px; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s cubic-bezier(0.16,1,0.3,1); display: inline-flex; align-items: center; gap: 7px; padding: 0 13px; } .ds-toggle[aria-pressed=\"true\"] { border-color: var(--scan, #148c89); background: color-mix(in srgb, var(--scan, #148c89) 14%, transparent); } .ds-toggle[aria-pressed=\"true\"] svg { color: var(--scan, #148c89); } .ds-toggle:hover { background-color: var(--tag-hover, rgb(28 35 41 / 0.06)); } .ds-toggle:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-bordered start action, shown when the walk waits (reduced motion).",
+      "html": "<button class=\"ds-primary\">Start the walk</button>",
+      "css": ".ds-primary { font: 500 15px/1.2 var(--ui, 'Barlow Semi Condensed', system-ui, sans-serif); color: var(--ink, #1c2329); background: transparent; border: 1px solid var(--tag-line, #d3ccbf); border-radius: 3px; height: 38px; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s cubic-bezier(0.16,1,0.3,1); padding: 0 13px; border-color: var(--ink, #1c2329); font-weight: 600; } .ds-primary:hover { background-color: var(--tag-hover, rgb(28 35 41 / 0.06)); } .ds-primary:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Labelled Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native select with an uppercase label and a stroke chevron; base-select picker where supported.",
+      "html": "<label class=\"ds-field\"><span>Crowd</span><select class=\"ds-select\"><option>Empty</option><option selected>Normal</option><option>Busy</option></select></label>",
+      "css": ".ds-field { display: block; } .ds-field > span { display: block; margin: 0 0 6px; font: 600 12px/1 var(--ui, 'Barlow Semi Condensed', sans-serif); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2, #4b545d); } .ds-select { font: 500 15px/1.2 var(--ui, 'Barlow Semi Condensed', system-ui, sans-serif); color: var(--ink, #1c2329); background: transparent; border: 1px solid var(--tag-line, #d3ccbf); border-radius: 3px; height: 38px; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16,1,0.3,1), border-color 0.18s cubic-bezier(0.16,1,0.3,1); appearance: none; padding: 0 30px 0 10px; min-width: 112px; background-image: var(--chevron, url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234b545d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")); background-position: calc(100% - 9px) 50%; background-size: 16px 16px; background-repeat: no-repeat; } .ds-select:hover { background-color: var(--tag-hover, rgb(28 35 41 / 0.06)); } .ds-select:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Screen Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab",
+      "description": "Three text tabs on a tag strip; current page gets an ink underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Store</a><a href=\"#\">Camera</a><a href=\"#\">Results</a></nav>",
+      "css": ".ds-nav { display: inline-flex; gap: 2px; padding: 3px; border-radius: 3px; background: var(--tag, rgb(248 246 241 / 0.96)); border: 1px solid var(--tag-line, #d3ccbf); font: 500 15px/1.35 var(--ui, 'Barlow Semi Condensed', sans-serif); } .ds-nav a { padding: 6px 12px; border-radius: 2px; text-decoration: none; color: var(--ink-2, #4b545d); transition: background-color 0.2s cubic-bezier(0.16,1,0.3,1), color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover { background: var(--tag-hover, rgb(28 35 41 / 0.06)); color: var(--ink, #1c2329); } .ds-nav a[aria-current=\"page\"] { color: var(--ink, #1c2329); background: var(--tag-hover, rgb(28 35 41 / 0.06)); box-shadow: inset 0 -2px 0 var(--ink, #1c2329); } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Theme Switch",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "38px square icon button on tag stock.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Switch to the dark theme\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button>",
+      "css": ".ds-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 3px; border: 1px solid var(--tag-line, #d3ccbf); background: var(--tag, rgb(248 246 241 / 0.96)); color: var(--ink, #1c2329); cursor: pointer; } .ds-icon:hover { background: var(--tag-solid, #f8f6f1); } .ds-icon:focus-visible { outline: 2px solid var(--focus, #2f5bd3); outline-offset: 2px; }"
+    },
+    {
+      "name": "Thumb Stick",
+      "kind": "custom",
+      "refersTo": "thumb-stick",
+      "description": "Touch-only walking control; knob follows the thumb within 46px.",
+      "html": "<div class=\"ds-stick\"><div class=\"ds-knob\"></div></div>",
+      "css": ".ds-stick { width: 116px; height: 116px; border-radius: 50%; background: color-mix(in srgb, var(--tag-solid, #f8f6f1) 72%, transparent); border: 1px solid var(--tag-line, #d3ccbf); display: grid; place-items: center; box-shadow: 0 8px 18px var(--shadow, rgb(36 32 26 / 0.2)); } .ds-knob { width: 48px; height: 48px; border-radius: 50%; background: var(--ink, #1c2329); opacity: 0.85; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Scale Model Under the Skylight",
+    "overview": "The store is a clean architectural scale model you look into, lit by a high skylight sun: pale warm concrete floor with faint painted grid and dashed aisle lines, white matte shelf uprights on birch boards, products as small matte blocks in printed-packaging colours, people as painted model figures. Everything in the drawing is matte and desaturated. Against that, the cart's senses are the only saturated colour on screen: a teal scanner fan that sweeps, a marigold box and ring locked onto the shopper, a cobalt path that draws itself ahead of the cart. You read what the robot knows by colour alone.\n\nThe interface is a handful of shelf-edge price tags pinned to the glass: solid off-white strips with a hairline edge and a punched hole at the left end, set in Barlow Semi Condensed, with distances and percentages in big tabular Barlow Condensed figures like a price. Tags float over a full-bleed 3D canvas and never cover the shopper or the cart. The dark theme is not a different product: it is the same store after closing, with the sun off, cool ceiling strips glowing, graphite tags and warm white type.\n\nIt refuses the robotics-dashboard default: no dark neon HUD, no glowing stat cards over a game scene.",
+    "keyCharacteristics": [
+      "Full-bleed 3D model; UI is sparse floating tags at the four corners and bottom centre.",
+      "Saturation is reserved for sensing: teal scan, marigold lock, cobalt path (brick for stop/lost).",
+      "People and products are muted in the drawing only; the simulator's data colours stay true for the cart's camera.",
+      "Shelf-edge tag form: 3px corners, 1px hairline, punched hole, soft drop shadow.",
+      "Tabular condensed numerals carry every measurement.",
+      "Light = daylight store; dark = the same store after closing. Theme change crossfades scene and UI over 0.9s."
+    ],
+    "rules": [
+      {
+        "name": "The Senses Own The Saturation Rule",
+        "body": "Only what the cart senses or plans may be saturated. Anything in the drawing (people, products, fixtures) is matte and pulled toward grey; anything new in the UI is ink, paper or hairline unless it reports a sensing state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Muted In The Drawing Only Rule",
+        "body": "Desaturation happens at render time. The simulator's own colours, which the cart's camera and tracker read, are never changed to make the picture calmer; the cart camera tag shows them as the cart sees them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Store After Closing Rule",
+        "body": "Dark theme is a lighting change, not a re-skin: sun off, hemisphere light down to 0.32, a cool overhead light on, ceiling strips glowing, shelf-tag meshes faintly emissive. Same layout, same tag shapes, same sensing roles.",
+        "section": "colors"
+      },
+      {
+        "name": "The Price Figure Rule",
+        "body": "Every live measurement uses Barlow Condensed with `font-variant-numeric: tabular-nums`, so numbers update in place without shifting.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Over Model Rule",
+        "body": "Shadows are soft and diffuse, sized like paper held just above a model. The 3D world owns all hard, directional shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep saturated colour for the cart's senses: teal scan, marigold lock, cobalt path, brick stop.",
+      "**Do** mute anything new in the 3D drawing at render time (pull toward Model Grey or drop saturation), never in the simulator's data.",
+      "**Do** put UI on shelf-edge tags: 3px corners, 1px hairline, punched hole at the left, soft drop shadow from the HUD group.",
+      "**Do** set every live number in Barlow Condensed with tabular figures.",
+      "**Do** build dark theme as the same store after closing: change the light, keep the layout and roles.",
+      "**Do** use native selects with the stroke chevron and `appearance: base-select` progressive enhancement.",
+      "**Do** keep tags clear of the shopper and the cart at every breakpoint, and keep names for screen readers when a control goes icon-only.",
+      "**Do** honour reduced motion in both CSS and the scene."
+    ],
+    "donts": [
+      "**Don't** build a dark neon HUD with glowing stat cards over the scene.",
+      "**Don't** use the sensing hues for decoration, brand accents or chrome that does not report what the cart senses.",
+      "**Don't** add hard offset shadows, heavy radii or glassy blurred panels to tags.",
+      "**Don't** recolour the simulator's clothing or product data to calm the picture.",
+      "**Don't** shake the camera or cut between views; camera moves ease out."
+    ]
+  }
+}
