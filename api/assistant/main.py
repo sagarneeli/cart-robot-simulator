@@ -91,13 +91,15 @@ def create_app(settings: Settings | None = None, transport: httpx.AsyncBaseTrans
             message, wait = refusal
             metrics.record("limited", time.perf_counter() - started)
             return JSONResponse({"error": message}, status_code=429, headers={"Retry-After": str(wait)})
+        if s.api_key:
+            # Counted here, not in the stream: requests that arrive together would all pass the check first.
+            limits.use(who)
 
         async def asked():
             if not s.api_key:
                 yield line({"type": "note", "text": "The AI helper is off here. Name a recipe or the products you need."})
                 yield line({"type": "done", "source": "ai", "missing": []})
                 return
-            limits.use(who)
             yield line({"type": "step", "text": "No recipe matched, so a free AI model is suggesting a list"})
             try:
                 reply = await ai.ask(client, s.url, s.api_key, s.models, catalog, q.question)

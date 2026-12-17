@@ -1,7 +1,10 @@
+import asyncio
 import logging
 
 import httpx
 import pytest
+
+from assistant.main import Settings, create_app
 
 from .conftest import CATALOG, IDS, FakeAI, ask, events
 
@@ -77,6 +80,20 @@ def test_hourly_limit(make, clock):
     assert events(ask(c, "pancakes please"))[-1]["source"] == "recipe"
     clock.t += 3601
     assert ask(c, "something for a picnic").status_code == 200
+
+
+def test_parallel_requests_cannot_pass_the_limits(clock):
+    """Requests that arrive together must count before any of them reaches the AI."""
+    ai = FakeAI({"items": []})
+    app = create_app(Settings(api_key="test-key", visitor_header="x-visitor", hourly=5, daily=15), transport=httpx.MockTransport(ai), clock=clock)
+
+    async def burst():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+            return await asyncio.gather(*(c.post("/v1/assistant", json={"question": "something for a picnic"}, headers={"x-visitor": "203.0.113.9"}) for _ in range(12)))
+
+    replies = asyncio.run(burst())
+    assert sorted(r.status_code for r in replies) == [200] * 5 + [429] * 7
+    assert ai.calls == 5
 
 
 def test_daily_limit(make):
