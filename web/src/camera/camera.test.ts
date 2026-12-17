@@ -36,6 +36,15 @@ describe("choose", () => {
     lock = choose([person(0.5, 0.2, RED), person(0.1, 0.4, BLUE)], lock);
     expect(lock?.index).toBe(0);
   });
+  it("does not jump across the picture to someone dressed alike", () => {
+    const ALIKE = RED.map((c) => c + 0.05);
+    let lock = choose([person(0.4, 0.2, RED)]);
+    lock = choose([person(0.8, 0.2, ALIKE)], lock);
+    expect(lock?.index).toBe(-1);
+    for (let i = 0; i < 15; i++) lock = choose([], lock);
+    lock = choose([person(0.8, 0.2, ALIKE)], lock);
+    expect(lock?.index).toBe(0);
+  });
   it("waits for the person, then lets go after two seconds unseen", () => {
     let lock = choose([person(0.4, 0.2, RED)]);
     lock = choose([person(0.3, 0.4, BLUE)], lock);

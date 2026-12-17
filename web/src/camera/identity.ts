@@ -7,6 +7,8 @@ export interface Lock { colors: number[]; box: Box; index: number; misses: numbe
 
 const MATCH = 0.35;
 const GIVE_UP = 30; // frames, about 2 s at 15 a second
+const STEP = 0.25; // how far across the picture someone can move between pictures
+const ANYWHERE = 15; // after about 1 s unseen, they may come back anywhere
 
 const centre = (b: Box) => [b.x + b.w / 2, b.y + b.h / 2];
 const gap = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v - b[i]));
@@ -23,7 +25,8 @@ export function choose(people: Person[], lock?: Lock): Lock | undefined {
   people.forEach((p, i) => {
     const look = gap(p.colors, lock.colors);
     const s = look + 0.5 * gap(centre(p.box), centre(lock.box));
-    if (look < MATCH && s < score) [index, score] = [i, s];
+    const near = lock.misses >= ANYWHERE || gap(centre(p.box), centre(lock.box)) < STEP;
+    if (look < MATCH && near && s < score) [index, score] = [i, s];
   });
   if (index < 0) return lock.misses + 1 >= GIVE_UP ? undefined : { ...lock, index: -1, misses: lock.misses + 1 };
   const p = people[index];
