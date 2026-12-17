@@ -32,7 +32,7 @@ class Settings:
     models: list[str] = field(default_factory=lambda: _list(os.environ.get("OPENROUTER_MODEL", FREE_MODELS)))
     url: str = field(default_factory=lambda: os.environ.get("OPENROUTER_URL", "https://openrouter.ai/api/v1"))
     hourly: int = field(default_factory=lambda: int(os.environ.get("AI_HOURLY_LIMIT", "5")))
-    daily: int = field(default_factory=lambda: int(os.environ.get("AI_DAILY_LIMIT", "15")))
+    daily: int = field(default_factory=lambda: int(os.environ.get("AI_DAILY_LIMIT", "10")))
     timeout: float = field(default_factory=lambda: float(os.environ.get("AI_TIMEOUT", "25")))
     # The header the host puts the visitor's address in; empty means the connection's address.
     visitor_header: str = field(default_factory=lambda: os.environ.get("VISITOR_HEADER", ""))

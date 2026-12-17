@@ -98,7 +98,7 @@ def test_parallel_requests_cannot_pass_the_limits(clock):
 
 def test_daily_limit(make):
     c = make(FakeAI({"items": [{"id": "honey", "reason": "Sweet."}]}))
-    for n in range(15):
+    for n in range(10):
         assert ask(c, "something for a picnic", visitor=f"198.51.100.{n // 5}").status_code == 200
     r = ask(c, "something for a picnic", visitor="198.51.100.99")
     assert r.status_code == 429 and "today" in r.json()["error"]

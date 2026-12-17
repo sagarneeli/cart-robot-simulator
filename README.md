@@ -119,7 +119,7 @@ All are optional environment variables for the API.
 |---|---|---|
 | `OPENROUTER_API_KEY` | none | Turns on AI lists. Compose reads it from a `.env` file, which Git ignores. |
 | `OPENROUTER_MODEL` | three free models | Comma-separated, tried in order |
-| `AI_DAILY_LIMIT` | 15 | AI lists a day for everyone together |
+| `AI_DAILY_LIMIT` | 10 | AI lists a day for everyone together |
 | `AI_HOURLY_LIMIT` | 5 | AI lists an hour for each visitor |
 | `AI_TIMEOUT` | 25 | Seconds to wait for the model |
 | `ALLOWED_ORIGINS` | localhost | Websites that may call the API |
