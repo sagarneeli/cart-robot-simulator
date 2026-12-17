@@ -78,7 +78,18 @@ struct Follower<R> {
     /// Poses on the floor that turn the cart round, the next one last.
     escape: Vec<Pose>,
     patience: u32,
+    /// The last command, so a new one replans at once.
+    command: Command,
+    /// The shopper's forward direction when they last walked, for left and right.
+    facing: Option<Vec2>,
 }
+
+/// How far to keep from a shopper in view, by command.
+const CLOSER: f64 = 0.75;
+const BACK: f64 = 2.0;
+/// How far beside the shopper "left" and "right" put the cart: just outside the
+/// room the map planners keep around people (0.65 m plus 0.55 m clearance).
+const BESIDE: f64 = 1.3;
 
 impl<R: Route> Follower<R> {
     fn new(route: R) -> Self {
@@ -93,6 +104,8 @@ impl<R: Route> Follower<R> {
             aim: 0.0,
             escape: Vec::new(),
             patience: 0,
+            command: Command::Follow,
+            facing: None,
         }
     }
 }
@@ -175,6 +188,33 @@ impl<R: Route> Follower<R> {
             return still(if seen && local.angle().abs() > 0.3 { face(shopper) } else { 0.0 });
         }
 
+        let command = s.observation.command;
+        if command != self.command {
+            self.command = command;
+            self.age = u32::MAX;
+            // A standing shopper's "forward" is fixed when the command is given,
+            // so it does not swing as the cart moves round them.
+            if self.facing.is_none() && seen {
+                self.facing = Some((shopper - here).unit());
+            }
+        }
+        // Only real walking; the estimate jitters around a standing shopper.
+        if s.track.velocity.length() > 0.5 {
+            self.facing = Some(s.track.velocity.unit());
+        }
+        // Left and right are the shopper's own, from the way they last walked.
+        let forward = self.facing.unwrap_or_else(|| (shopper - here).unit());
+        let side = match command {
+            Command::Left => 1.0,
+            Command::Right => -1.0,
+            _ => 0.0,
+        };
+        let goal = if seen && side != 0.0 {
+            shopper + vec2(-forward.y, forward.x) * (BESIDE * side)
+        } else {
+            s.goal
+        };
+
         // Give way when the shopper comes toward the cart.
         let gap = local.length();
         let coming = -s.track.velocity.dot((shopper - here).unit());
@@ -185,15 +225,30 @@ impl<R: Route> Follower<R> {
             return Decision { drive: Drive { speed, turn: 0.0 }, ..Decision::default() };
         }
 
+        // Asked to stand back: roll back from a shopper who is too near.
+        if seen && command == Command::Back && gap < BACK - 0.2 {
+            self.progress = (here, 0);
+            let speed = if room_behind(s) { -0.4 } else { 0.0 };
+            let turn = if local.angle().abs() > 0.15 { face(shopper) } else { 0.0 };
+            return Decision { drive: Drive { speed, turn }, ..Decision::default() };
+        }
+
         if self.age >= self.route.lasts() || self.path.is_empty() {
-            (self.path, self.cells) = self.route.route(s, s.goal);
+            (self.path, self.cells) = self.route.route(s, goal);
             self.age = 0;
         }
         self.age = self.age.saturating_add(1);
         let left = along(here, &self.path);
         // Stay behind a shopper in view, but go all the way to where a hidden one was.
-        let keep = if seen { BEHIND } else { 0.4 };
-        let to_go = if seen { left.min(gap.max(left - 0.4)) } else { left } - keep;
+        let keep = match (seen, command) {
+            (false, _) => 0.4,
+            (true, Command::Closer) => CLOSER,
+            (true, Command::Back) => BACK,
+            // Near enough beside them; then turn to keep them in the camera.
+            (true, Command::Left | Command::Right) => 0.4,
+            (true, _) => BEHIND,
+        };
+        let to_go = if seen && side == 0.0 { left.min(gap.max(left - 0.4)) } else { left } - keep;
         if to_go < 0.05 || self.path.is_empty() {
             self.progress = (here, 0);
             if seen {

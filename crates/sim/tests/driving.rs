@@ -213,3 +213,40 @@ fn drivers_cannot_see_the_truth() {
     let names: Vec<&str> = after.lines().filter_map(|l| l.split(" =").next()).collect();
     assert_eq!(names.iter().filter(|n| !n.is_empty()).collect::<Vec<_>>(), [&"libm"]);
 }
+
+/// Where the cart settles after 12 s beside a shopper standing at (7, 6).
+fn settle(name: &str, command: Command) -> Vec2 {
+    let mut world = room(vec2(12.0, 12.0), Vec::new());
+    let shopper = vec2(7.0, 6.0);
+    world.place(Pose { x: 5.6, y: 6.0, heading: 0.0 }, shopper);
+    let mut run = Run::new(world, name);
+    for _ in 0..600 {
+        run.step(shopper, command);
+    }
+    let c = run.world.truth().cart;
+    vec2(c.x, c.y)
+}
+
+#[test]
+fn commands_move_the_cart_where_asked() {
+    let shopper = vec2(7.0, 6.0);
+    for name in DRIVERS {
+        let gap = |c: Command| (settle(name, c) - shopper).length();
+        let follow = gap(Command::Follow);
+        assert!(
+            gap(Command::Closer) < follow - 0.3,
+            "{name}: closer {:.2} vs follow {follow:.2}",
+            gap(Command::Closer)
+        );
+        assert!(
+            gap(Command::Back) > follow + 0.4,
+            "{name}: back {:.2} vs follow {follow:.2}",
+            gap(Command::Back)
+        );
+        // The cart started behind the shopper, facing the same way (+x); left is +y.
+        let left = settle(name, Command::Left);
+        let right = settle(name, Command::Right);
+        assert!(left.y > shopper.y + 0.4, "{name}: left ended at {left:?}");
+        assert!(right.y < shopper.y - 0.4, "{name}: right ended at {right:?}");
+    }
+}
