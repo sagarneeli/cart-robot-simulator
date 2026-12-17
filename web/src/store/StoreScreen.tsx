@@ -50,7 +50,9 @@ export function StoreScreen({ theme }: { theme: Theme }) {
   const [view, setView] = useState<View>("behind");
   const [sensing, setSensing] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [context, setContext] = useState<"ok" | "lost">("ok");
+  const [context, setContext] = useState<"ok" | "lost" | "gone">("ok");
+  // A new number gives a fresh canvas, and so a fresh 3D context, when the old one never came back.
+  const [canvasKey, setCanvasKey] = useState(0);
   const [glide, setGlide] = useState<"playing" | "done" | "skipped">(reducedMotion ? "skipped" : "playing");
   const [waiting, setWaiting] = useState(reducedMotion);
   const walk = useWalk({ seed, crowd, driver, reducedMotion, hard: link.hard });
@@ -85,7 +87,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       scene.current = null;
       s.dispose();
     };
-  }, [walk.store, webgl, reducedMotion, walk.onFrame, walk.sim]);
+  }, [walk.store, webgl, reducedMotion, walk.onFrame, walk.sim, canvasKey]);
 
   // The address bar is the link: it holds the store, crowd and driver, but not the walk.
   useEffect(() => history.replaceState(history.state, "", toLink({ seed, crowd, driver, hard: link.hard })), [seed, crowd, driver, link.hard]);
@@ -197,7 +199,23 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       c.removeEventListener("webglcontextlost", lost);
       c.removeEventListener("webglcontextrestored", back);
     };
-  }, [webgl]);
+  }, [webgl, canvasKey]);
+
+  // Phones may drop the 3D view and never give it back. Pause the walk rather than run it unseen.
+  useEffect(() => {
+    if (context !== "lost") return;
+    const wait = setTimeout(() => {
+      setContext("gone");
+      setPaused(true);
+    }, 2000);
+    return () => clearTimeout(wait);
+  }, [context]);
+
+  const restart3D = () => {
+    setCanvasKey((k) => k + 1);
+    setContext("ok");
+    setPaused(false);
+  };
 
   const status = walk.status;
   const data = useMemo(
@@ -228,12 +246,21 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       {...data}
     >
       <canvas
+        key={canvasKey}
         ref={canvas}
         className="world"
         role="img"
         aria-label="3D store: a shopper walks through the aisles and the robot cart follows"
         onPointerDown={skipGlide}
       />
+      {context === "gone" && (
+        <div className="tag notice" role="alert">
+          <p>The 3D view stopped, which phones sometimes do to save memory. The walk is paused.</p>
+          <button type="button" className="button primary" onClick={restart3D}>
+            Restart the 3D view
+          </button>
+        </div>
+      )}
       {walk.error && (
         <div className="tag notice" role="alert">
           <p>The simulator could not start: {walk.error}</p>

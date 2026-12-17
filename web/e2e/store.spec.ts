@@ -64,6 +64,25 @@ test("the 3D view comes back after a lost context", async ({ page }) => {
   expect(drawn).toBeGreaterThan(0);
 });
 
+test("a 3D view that never comes back offers a restart", async ({ page }) => {
+  await page.goto("/");
+  await expect.poll(() => tick(page)).toBeGreaterThan(0);
+  await page.evaluate(() => {
+    const canvas = document.querySelector("canvas")!;
+    const gl = (canvas.getContext("webgl2") ?? canvas.getContext("webgl"))!;
+    gl.getExtension("WEBGL_lose_context")!.loseContext();
+  });
+  const alert = page.getByRole("alert").filter({ hasText: /3D view stopped/ });
+  await expect(alert).toBeVisible({ timeout: 5000 });
+  await expect(page.getByRole("status")).toContainText(/paused/i);
+  await alert.getByRole("button", { name: "Restart the 3D view" }).click();
+  await expect(page.getByTestId("store")).toHaveAttribute("data-context", "ok");
+  await expect(alert).toBeHidden();
+  const before = await tick(page);
+  await expect.poll(() => tick(page)).toBeGreaterThan(before);
+  await expect.poll(() => page.evaluate(() => Number(document.querySelector("[data-frames]")?.getAttribute("data-frames")))).toBeGreaterThan(0);
+});
+
 test("works from the keyboard", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "keyboard journey");
   await page.goto("/");
