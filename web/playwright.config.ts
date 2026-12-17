@@ -18,6 +18,8 @@ export default defineConfig({
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:5180",
     trace: "retain-on-failure",
+    // CI runs every size in both themes: THEME=dark npx playwright test
+    colorScheme: process.env.THEME === "dark" ? "dark" : "light",
     launchOptions: { args: [...gpu, "--ignore-gpu-blocklist"] },
   },
   webServer: process.env.BASE_URL

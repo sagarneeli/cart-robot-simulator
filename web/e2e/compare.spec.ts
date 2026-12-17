@@ -6,6 +6,7 @@ async function tick(page: Page) {
 
 test("each driver finishes a 20-second walk, on the same walk, with the page still drawing", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "one engine run is enough");
+  test.skip(!!process.env.BASE_URL, "imports the dev server's modules; the UI comparison test covers built sites");
   await page.goto("/");
   await expect.poll(() => tick(page)).toBeGreaterThan(0);
   const result = await page.evaluate(async () => {
