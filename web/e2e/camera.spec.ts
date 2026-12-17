@@ -21,7 +21,7 @@ test.describe("with the test pattern camera", () => {
     await expect.poll(() => page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(1);
   });
 
-  test("nothing leaves the device @speed", async ({ page }, info) => {
+  test("nothing leaves the device @camera", async ({ page }, info) => {
     test.skip(info.project.name !== "desktop", "one run is enough");
     test.setTimeout(90_000);
     await start(page);

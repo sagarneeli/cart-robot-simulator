@@ -136,7 +136,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: docker compose up --no-build --wait
-      - run: npx playwright test --project=${{ matrix.size }} --grep-invert @speed
+      - run: npx playwright test --project=${{ matrix.size }} --grep-invert "@speed|@camera"
         working-directory: web
         env:
           BASE_URL: http://localhost:3000
@@ -153,6 +153,26 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with: { name: "browser-${{ matrix.size }}-${{ matrix.theme }}", path: web/test-results }
+
+  # The vision models need a graphics processor to run at a useful rate; Linux runners have none.
+  camera:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: scripts/build-wasm.sh
+      - run: npm ci --ignore-scripts && ../scripts/fetch-models.sh && npx playwright install chromium
+        working-directory: web
+      - name: Camera journeys, against the development server
+        run: npx playwright test --project=desktop --grep @camera
+        working-directory: web
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with: { name: camera, path: web/test-results }
 
   speed:
     needs: images
