@@ -4,7 +4,9 @@
 //! reading where the shopper really is.
 
 pub mod grid;
+pub mod localize;
 pub mod math;
+pub mod track;
 pub mod types;
 
 pub use types::*;
