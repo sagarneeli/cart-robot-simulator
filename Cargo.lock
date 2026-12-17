@@ -39,6 +39,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "sense"
+version = "0.1.0"
+dependencies = [
+ "libm",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -86,6 +93,7 @@ name = "sim"
 version = "0.1.0"
 dependencies = [
  "libm",
+ "sense",
  "serde",
  "serde_json",
 ]
