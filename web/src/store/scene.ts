@@ -18,8 +18,8 @@ export interface StoreData {
   depth: number;
   shelves: Rect[];
   checkouts: Rect[];
-  /** Where a shopper stands to pick a product, and its department color. */
-  slots: { x: number; y: number; color: string }[];
+  /** Where a shopper stands to pick a product, its department color, product id and aisle number. */
+  slots: { x: number; y: number; color: string; product: string; aisle: number }[];
   /** Hair, top, trousers, shoes as RGB, then height. */
   shopper: ArrayLike<number>;
 }
@@ -40,6 +40,8 @@ export interface Scene {
   skipGlide(): void;
   /** Which way "up" on the keyboard walks, as a floor angle. */
   forward(): number;
+  /** Pins at the spots on a shopping list, and the route between them drawn on the floor. */
+  shopping(marks: { x: number; y: number }[], route: [number, number][]): void;
   readonly frames: number;
   dispose(): void;
 }
@@ -433,6 +435,41 @@ export function createScene(canvas: HTMLCanvasElement, store: StoreData, options
     }
   }
 
+  // ---- The shopping list: a pin with a blank shelf tag at each spot, and a dashed route on the floor.
+  const markGroup = new THREE.Group();
+  scene.add(markGroup);
+  const pinGeometry = keep(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 8));
+  const flagGeometry = keep(new THREE.BoxGeometry(0.34, 0.22, 0.03));
+  const pinMaterial = keep(new THREE.MeshStandardMaterial({ color: 0x1c2329, roughness: 0.7 }));
+  const flagMaterial = keep(new THREE.MeshStandardMaterial({ color: 0xf8f6f1, roughness: 0.85 }));
+  const routeMaterial = keep(new THREE.MeshBasicMaterial({ color: 0x5a6168, transparent: true, opacity: 0.85, depthWrite: false, side: THREE.DoubleSide }));
+  let routeLine: THREE.Mesh | null = null;
+  /** Dashes 8 cm wide laid on the floor along the route. */
+  const dashes = (route: [number, number][]) => {
+    const pos: number[] = [];
+    const [on, off, half] = [0.35, 0.22, 0.04];
+    let carry = 0;
+    for (let i = 1; i < route.length; i++) {
+      const [ax, ay] = route[i - 1];
+      const [bx, by] = route[i];
+      const len = Math.hypot(bx - ax, by - ay);
+      if (len < 1e-6) continue;
+      const [ux, uy] = [(bx - ax) / len, (by - ay) / len];
+      for (let d = carry; d < len; d += on + off) {
+        const e = Math.min(len, d + on);
+        const q = [d, e].flatMap((t) => [
+          at(ax + ux * t - uy * half, ay + uy * t + ux * half, 0.025),
+          at(ax + ux * t + uy * half, ay + uy * t - ux * half, 0.025),
+        ]);
+        for (const v of [q[0], q[1], q[2], q[1], q[3], q[2]]) pos.push(v.x, v.y, v.z);
+        carry = d + on + off - len;
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    return g;
+  };
+
   const sceneApi: Scene = {
     get frames() {
       return frames;
@@ -552,8 +589,29 @@ export function createScene(canvas: HTMLCanvasElement, store: StoreData, options
       const dz = camAim.z - camPos.z;
       return Math.atan2(dz, dx);
     },
+    shopping(marks, route) {
+      markGroup.clear();
+      for (const m of marks) {
+        const pin = new THREE.Mesh(pinGeometry, pinMaterial);
+        pin.position.copy(at(m.x, m.y, 0.75));
+        const flag = new THREE.Mesh(flagGeometry, flagMaterial);
+        flag.position.copy(at(m.x + 0.17, m.y, 1.42));
+        markGroup.add(pin, flag);
+      }
+      if (routeLine) {
+        scene.remove(routeLine);
+        routeLine.geometry.dispose();
+        routeLine = null;
+      }
+      if (route.length > 1) {
+        routeLine = new THREE.Mesh(dashes(route), routeMaterial);
+        routeLine.renderOrder = 1;
+        scene.add(routeLine);
+      }
+    },
     dispose() {
       observer.disconnect();
+      routeLine?.geometry.dispose();
       for (const d of disposables) d.dispose();
       for (const mesh of [units, boards, counterTops, products, tags, strips, legs, torsos, heads, hairs]) mesh.dispose();
       renderer.dispose();

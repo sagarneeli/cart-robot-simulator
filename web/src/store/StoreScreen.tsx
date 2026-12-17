@@ -8,6 +8,7 @@ import { Compare } from "../ui/Compare";
 import { useMedia } from "../ui/media";
 import { NoWebGL } from "../ui/NoWebGL";
 import { Rail } from "../ui/Rail";
+import { Shopping } from "../ui/Shopping";
 import { StatusTag } from "../ui/StatusTag";
 import { Stick } from "../ui/Stick";
 import { createScene, type Scene, type Theme, type View } from "./scene";
@@ -45,6 +46,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
   const [command, setCommand] = useState<CommandName>("follow");
   const [heard, setHeard] = useState<string | null>(null);
   const [comparing, setComparing] = useState<Uint8Array | null>(null);
+  const [marks, setMarks] = useState<{ marks: { x: number; y: number }[]; route: [number, number][] }>({ marks: [], route: [] });
   const [view, setView] = useState<View>("behind");
   const [sensing, setSensing] = useState(true);
   const [paused, setPaused] = useState(false);
@@ -100,6 +102,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
     return !!m;
   };
 
+  useEffect(() => scene.current?.shopping(marks.marks, marks.route), [marks, walk.store]);
   useEffect(() => scene.current?.theme(theme), [theme, walk.store]);
   useEffect(() => scene.current?.look(view), [view, walk.store]);
   useEffect(() => scene.current?.layers({ scan: sensing, tracking: sensing, path: sensing }), [sensing, walk.store]);
@@ -133,7 +136,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
     const keys = held.current;
     // Inside a menu the arrow and letter keys belong to the menu; shortcuts still work.
     const typing = (e: KeyboardEvent) =>
-      e.target instanceof HTMLInputElement || (e.target instanceof HTMLSelectElement && (ARROWS[e.code] || e.key === " " || e.key === "Enter"));
+      (e.target instanceof HTMLInputElement && e.target.type !== "checkbox") || (e.target instanceof HTMLSelectElement && (ARROWS[e.code] || e.key === " " || e.key === "Enter"));
     const apply = () => {
       let [f, r] = [0, 0];
       for (const k of keys) {
@@ -201,6 +204,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
     () => ({
       "data-tick": status?.tick ?? 0,
       "data-cart": status ? status.cart.map((v) => v.toFixed(3)).join(",") : "",
+      "data-shopper": status ? status.shopper.map((v) => v.toFixed(2)).join(",") : "",
       "data-driver-mode": status?.mode ?? "demo",
       "data-frames": scene.current?.frames ?? 0,
     }),
@@ -217,6 +221,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       data-seed={seed}
       data-crowd={crowd}
       data-command={command}
+      data-marks={marks.marks.length}
       data-glide={glide}
       data-context={context}
       {...data}
@@ -244,6 +249,9 @@ export function StoreScreen({ theme }: { theme: Theme }) {
           loading={!walk.ready && !walk.error}
           heard={heard}
         />
+      </div>
+      <div className="hud hud-right">
+        <Shopping store={walk.store} shopper={status?.shopper ?? null} onRoute={(m, route) => setMarks({ marks: m, route })} />
       </div>
       <div className="hud hud-bottom">
         <CameraTag onPicture={picture} />

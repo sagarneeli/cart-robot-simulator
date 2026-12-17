@@ -17,6 +17,7 @@ export interface WalkStatus {
   distance: number;
   tick: number;
   cart: [number, number];
+  shopper: [number, number];
   mode: "demo" | "you";
   stopped: boolean;
 }
@@ -83,6 +84,7 @@ export function useWalk(options: WalkOptions): Walk {
               distance: Math.hypot(v[8] - v[16], v[9] - v[17]),
               tick: v[15],
               cart: [v[0], v[1]],
+              shopper: [v[4], v[5]],
               mode: l.manual ? "you" : "demo",
               stopped: v[14] > 0.5,
             });

@@ -34,3 +34,5 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 - On phones the rail wraps to two rows with icon-only Sensing and Pause (names kept for screen readers) instead of scrolling, so no control is hidden off-screen; the take-over hint is dropped because the thumb stick explains itself; the cart camera tag is hidden for space.
 - Browsers without customizable select (Safari, Firefox today) show the closed menu styled and the open list native, which keeps their keyboard and screen-reader behavior.
 - People and products are muted in the drawing only; the simulator's clothing colors (which the cart's camera and tracker use) are unchanged, and the cart camera tag shows them as the cart sees them.
+- On phones the shopping list sits under the status tag, folded until opened, instead of a bottom sheet: the rail and thumb stick already hold the bottom of the screen. Opened, it is at most a third of the screen and folds with one tap.
+- Shopping pins are plain dark poles with blank shelf tags, and the route is a grey dashed line on the floor, so the senses keep the only saturated colour.

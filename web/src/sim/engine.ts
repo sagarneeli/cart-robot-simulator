@@ -14,6 +14,7 @@ export function loadEngine() {
 
 const departmentColor = new Map(catalog.departments.map((d) => [d.id, d.color]));
 const productColor = catalog.products.map((p) => departmentColor.get(p.department) ?? "#9a948a");
+const productId = catalog.products.map((p) => p.id);
 
 /** A walk through store `seed`: the demo shopper walks by itself until the visitor moves. */
 export function openWalk(seed: number, crowd: Crowd, driver: DriverName) {
@@ -28,6 +29,6 @@ export function storeData(sim: Sim): StoreData {
   for (let i = 3; i + 3 < f.length; i += 4) rects.push({ x0: f[i], y0: f[i + 1], x1: f[i + 2], y1: f[i + 3] });
   const s = sim.slots();
   const slots = [];
-  for (let i = 0; i < s.length; i += 4) slots.push({ x: s[i], y: s[i + 1], color: productColor[s[i + 2]] ?? "#9a948a" });
+  for (let i = 0; i < s.length; i += 4) slots.push({ x: s[i], y: s[i + 1], color: productColor[s[i + 2]] ?? "#9a948a", product: productId[s[i + 2]] ?? "", aisle: s[i + 3] });
   return { width, depth, shelves: rects.slice(0, shelfCount), checkouts: rects.slice(shelfCount), slots, shopper: sim.shopperLooks() };
 }

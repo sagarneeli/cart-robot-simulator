@@ -247,6 +247,161 @@ a {
   gap: 14px;
 }
 
+.hud-right {
+  top: calc(70px + var(--safe-top));
+  right: calc(16px + var(--safe-right));
+}
+
+.shopping {
+  width: 300px;
+  max-height: calc(100dvh - 210px - var(--safe-top) - var(--safe-bottom));
+  overflow: auto;
+  padding: 12px 14px 14px;
+}
+
+.shopping header {
+  position: sticky;
+  top: -12px;
+  z-index: 1;
+  margin: -12px -14px 0;
+  padding: 12px 14px 4px;
+  background: var(--tag-solid);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shopping h2 {
+  margin: 0;
+}
+
+.icon-button.small {
+  width: 30px;
+  height: 30px;
+}
+
+.shopping .ask {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.shopping .ask input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  font: 500 15px/1.2 var(--ui);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--tag-line);
+  border-radius: 3px;
+}
+
+.shopping .ask input::placeholder {
+  color: var(--ink-2);
+}
+
+.shopping .step,
+.shopping .note,
+.voice-notice p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.voice-notice {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--tag-line);
+  border-radius: 3px;
+}
+
+.voice-notice p {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.shopping ul,
+.shopping ol {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shopping li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 15px;
+  border-bottom: 1px dashed var(--tag-line);
+}
+
+.shopping li .reason,
+.shopping li .aisle {
+  color: var(--ink-2);
+  font-size: 13px;
+  text-align: right;
+}
+
+.shopping li label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.shopping li label .aisle {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.shopping li input:checked + span {
+  text-decoration: line-through;
+  color: var(--ink-2);
+}
+
+.shopping input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.shopping .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.shopping .progress {
+  margin: 10px 0 0;
+  font: 600 13px/1.2 var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.shopping .current > .button {
+  margin-top: 10px;
+}
+
+.shopping .pick {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.shopping kbd {
+  margin-left: 6px;
+  padding: 0 5px;
+  font: 600 12px/18px var(--ui);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.8;
+}
+
 .status-tag {
   width: 268px;
 }
@@ -787,5 +942,24 @@ option:disabled {
 
   .say input {
     width: 124px;
+  }
+}
+
+/* Phones: the list sits under the status tag, folded until opened. */
+@media (max-width: 640px) {
+  .hud-right {
+    top: calc(196px + var(--safe-top));
+    right: calc(10px + var(--safe-right));
+    left: calc(10px + var(--safe-left));
+  }
+
+  .shopping {
+    width: auto;
+    max-height: 36dvh;
+  }
+
+  .shopping[data-open="false"] {
+    width: max-content;
+    margin-left: auto;
   }
 }
