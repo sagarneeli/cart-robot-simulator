@@ -1,0 +1,6 @@
+# Images copy only what they name here.
+*
+!api/pyproject.toml
+!api/uv.lock
+!api/assistant
+!catalog/store.json
