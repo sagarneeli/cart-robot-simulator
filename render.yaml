@@ -1,0 +1,25 @@
+# The shopping assistant on Render's free plan. The website is on Vercel, see vercel.json.
+services:
+  - type: web
+    name: cart-robot-simulator-api
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    # Deploys only after every GitHub check on main has passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      # Asked for once in the dashboard, and never stored here.
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://cart-robot-simulator.vercel.app
+      # Render's edge sets this header itself.
+      - key: VISITOR_HEADER
+        value: cf-connecting-ip
+      # This project's share of the account's 50 free AI requests a day.
+      - key: AI_DAILY_LIMIT
+        value: "15"
