@@ -127,7 +127,8 @@ impl Sim {
                 return;
             };
             self.decide_if_due();
-            self.world.step_toward(to, self.drive);
+            let v = self.world.step_toward(to, self.drive);
+            self.moves.push((v.x as f32, v.y as f32));
             self.after_step();
         }
     }
@@ -136,8 +137,8 @@ impl Sim {
     /// learned driver has not answered, the cart keeps its last move.
     pub fn step(&mut self, vx: f32, vy: f32) {
         self.decide_if_due();
-        self.moves.push((vx, vy));
-        self.world.step(vec2(vx as f64, vy as f64), self.drive);
+        let v = self.world.step(vec2(vx as f64, vy as f64), self.drive);
+        self.moves.push((v.x as f32, v.y as f32));
         self.after_step();
     }
 
@@ -391,7 +392,9 @@ impl Sim {
                 return;
             }
             let Some(v) = self.queued.pop_front() else { return };
-            self.step(v.x as f32, v.y as f32);
+            self.decide_if_due();
+            self.world.step_as_recorded(v, self.drive);
+            self.after_step();
         }
     }
 }

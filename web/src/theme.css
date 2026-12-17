@@ -13,6 +13,7 @@
   --path: #2f5bd3;
   --stop: #c24a2f;
   --focus: #2f5bd3;
+  --shelf-plan: #d6d0c4;
   --ui: "Barlow Semi Condensed", system-ui, sans-serif;
   --figures: "Barlow Condensed", "Barlow Semi Condensed", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -38,6 +39,7 @@
   --path: #7f9cff;
   --stop: #ff8a6b;
   --focus: #9db2ff;
+  --shelf-plan: #2c333c;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b9b4aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
@@ -405,6 +407,118 @@ select {
   background-repeat: no-repeat;
 }
 
+.say input {
+  font: 500 15px/1.2 var(--ui);
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--tag-line);
+  border-radius: 3px;
+  height: 38px;
+  width: 150px;
+  padding: 0 10px;
+}
+
+.say input::placeholder {
+  color: var(--ink-2);
+  opacity: 0.8;
+}
+
+.status-tag .heard:empty {
+  display: none;
+}
+
+.status-tag .heard {
+  margin: 6px 0 0;
+  max-width: 30ch;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+/* ---- Compare: a shelf-edge tag lifted over the store. */
+
+.compare {
+  width: min(720px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 18px 20px 16px;
+  color: var(--ink);
+  background: var(--tag-solid);
+  border: 1px solid var(--tag-line);
+  box-shadow: 0 24px 60px var(--shadow);
+}
+
+.compare::backdrop {
+  background: rgb(10 12 16 / 0.42);
+}
+
+.compare header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.compare h2 {
+  margin: 0;
+  font: 600 24px/1.1 var(--figures);
+}
+
+.compare .plan {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 12px 0;
+  border: 1px solid var(--tag-line);
+  border-radius: 3px;
+  background: var(--page);
+}
+
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.compare th,
+.compare td {
+  padding: 7px 8px;
+  text-align: right;
+  border-bottom: 1px solid var(--tag-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare th[scope="row"],
+.compare th:first-child {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.compare thead th {
+  font: 600 12px/1.2 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.swatch {
+  display: inline-block;
+  width: 26px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 3px solid;
+}
+
+.swatch.dashed {
+  border-top-style: dashed;
+}
+
+.swatch.dotted {
+  border-top-style: dotted;
+}
+
+.swatch.shopper {
+  border-top: 5px solid var(--ink-2);
+}
+
 select:hover,
 .button:hover {
   background-color: var(--tag-hover);
@@ -610,7 +724,7 @@ option:disabled {
     font-size: 34px;
   }
 
-  .hint {
+  .status-tag .hint {
     display: none;
   }
 
@@ -636,14 +750,6 @@ option:disabled {
     padding: 0 10px;
   }
 
-  /* Icons only; the words stay for screen readers. */
-  .button-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
 
   .rail .field > span {
     font-size: 11px;
@@ -660,5 +766,26 @@ option:disabled {
   *::after {
     transition-duration: 0.01ms !important;
     animation: none !important;
+  }
+}
+
+/* Tablets and narrow windows: rail buttons show icons only; the words stay for screen readers. */
+@media (max-width: 1200px) {
+  .rail .button-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .rail .button {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .say input {
+    width: 124px;
   }
 }

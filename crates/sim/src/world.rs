@@ -121,20 +121,32 @@ impl World {
     }
 
     /// Advances 20 ms with the visitor walking at a velocity.
-    pub fn step(&mut self, shopper_velocity: Vec2, drive: Drive) {
-        self.advance(shopper_velocity.at_most(VISITOR), drive);
+    /// Returns the velocity the shopper was given, for replays.
+    pub fn step(&mut self, shopper_velocity: Vec2, drive: Drive) -> Vec2 {
+        let v = shopper_velocity.at_most(VISITOR);
+        self.advance(v, drive);
+        v
+    }
+
+    /// Advances 20 ms with the shopper given exactly this velocity, as recorded
+    /// by `step` or `step_toward`.
+    pub fn step_as_recorded(&mut self, shopper_velocity: Vec2, drive: Drive) {
+        self.advance(shopper_velocity, drive);
     }
 
     /// Advances 20 ms with the shopper keeping to a recorded route. They step
     /// around the cart if it is in the way, and then catch up.
-    pub fn step_toward(&mut self, target: Vec2, drive: Drive) {
+    /// Returns the velocity the shopper was given, for replays.
+    pub fn step_toward(&mut self, target: Vec2, drive: Drive) -> Vec2 {
         let here = self.shopper.position;
         let mut to = target;
         if (target - here).length() > 0.8 && !self.ways.clear(here, target) {
             to = way(&self.ways, here, target).first().copied().unwrap_or(target);
         }
         let velocity = ((to - here) * (1.0 / STEP)).at_most(FASTEST);
-        self.advance(around_cart(here, velocity, &self.cart, &self.store), drive);
+        let v = around_cart(here, velocity, &self.cart, &self.store);
+        self.advance(v, drive);
+        v
     }
 
     fn advance(&mut self, velocity: Vec2, drive: Drive) {

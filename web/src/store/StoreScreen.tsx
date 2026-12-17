@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { matchCommand, type CommandName } from "../sim/commands";
 import type { Crowd, DriverName } from "../sim/engine";
+import { fromLink, toLink } from "../sim/share";
 import { useWalk } from "../sim/useWalk";
 import { CameraTag } from "../ui/CameraTag";
+import { Compare } from "../ui/Compare";
 import { useMedia } from "../ui/media";
 import { NoWebGL } from "../ui/NoWebGL";
 import { Rail } from "../ui/Rail";
@@ -9,8 +12,6 @@ import { StatusTag } from "../ui/StatusTag";
 import { Stick } from "../ui/Stick";
 import { createScene, type Scene, type Theme, type View } from "./scene";
 
-/** The store the page opens in. */
-const SEED = 7;
 const WALKING = 1.4;
 
 function webglWorks() {
@@ -37,15 +38,20 @@ export function StoreScreen({ theme }: { theme: Theme }) {
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
   const touch = useMedia("(pointer: coarse)");
   const [webgl] = useState(webglWorks);
-  const [driver, setDriver] = useState<DriverName>("astar");
-  const [crowd, setCrowd] = useState<Crowd>("normal");
+  const [link] = useState(() => fromLink(location.href));
+  const seed = link.seed;
+  const [driver, setDriver] = useState<DriverName>(link.driver);
+  const [crowd, setCrowd] = useState<Crowd>(link.crowd);
+  const [command, setCommand] = useState<CommandName>("follow");
+  const [heard, setHeard] = useState<string | null>(null);
+  const [comparing, setComparing] = useState<Uint8Array | null>(null);
   const [view, setView] = useState<View>("behind");
   const [sensing, setSensing] = useState(true);
   const [paused, setPaused] = useState(false);
   const [context, setContext] = useState<"ok" | "lost">("ok");
   const [glide, setGlide] = useState<"playing" | "done" | "skipped">(reducedMotion ? "skipped" : "playing");
   const [waiting, setWaiting] = useState(reducedMotion);
-  const walk = useWalk({ seed: SEED, crowd, driver, reducedMotion });
+  const walk = useWalk({ seed, crowd, driver, reducedMotion });
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const picture = useRef<(p: Uint8Array) => void>(null);
@@ -78,6 +84,21 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       s.dispose();
     };
   }, [walk.store, webgl, reducedMotion, walk.onFrame, walk.sim]);
+
+  // The address bar is the link: it holds the store, crowd and driver, but not the walk.
+  useEffect(() => history.replaceState(history.state, "", toLink({ seed, crowd, driver })), [seed, crowd, driver]);
+  useEffect(() => walk.sim.current?.command(command), [command, walk.store, walk.sim]);
+
+  const say = (text: string) => {
+    const m = matchCommand(text);
+    if (m) {
+      setCommand(m.name);
+      setHeard(`Heard: ${m.label}`);
+    } else {
+      setHeard(`Can't do "${text.trim()}". Try follow me, wait, stay closer, stay back, keep left or keep right.`);
+    }
+    return !!m;
+  };
 
   useEffect(() => scene.current?.theme(theme), [theme, walk.store]);
   useEffect(() => scene.current?.look(view), [view, walk.store]);
@@ -193,7 +214,9 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       className="store"
       data-testid="store"
       data-view={view}
+      data-seed={seed}
       data-crowd={crowd}
+      data-command={command}
       data-glide={glide}
       data-context={context}
       {...data}
@@ -219,6 +242,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
           touch={touch}
           onStart={startWalk}
           loading={!walk.ready && !walk.error}
+          heard={heard}
         />
       </div>
       <div className="hud hud-bottom">
@@ -234,8 +258,14 @@ export function StoreScreen({ theme }: { theme: Theme }) {
           onView={setView}
           onSensing={() => setSensing((v) => !v)}
           onPause={() => setPaused((p) => !p)}
+          onSay={say}
+          onCompare={() => {
+            const s = walk.sim.current;
+            if (s) setComparing(s.record());
+          }}
         />
       </div>
+      {comparing && walk.store && <Compare walk={comparing} store={walk.store} onClose={() => setComparing(null)} />}
       {touch && <Stick onMove={walkToward} onStart={skipGlide} />}
     </main>
   );

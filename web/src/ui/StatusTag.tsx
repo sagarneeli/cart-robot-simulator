@@ -29,11 +29,13 @@ interface Props {
   waiting: boolean;
   touch: boolean;
   loading: boolean;
+  /** What the cart made of the last thing typed to it. */
+  heard?: string | null;
   onStart: () => void;
 }
 
 /** The shelf-edge tag in the top left: what the cart is doing, in a word and a number. */
-export function StatusTag({ status, driver, paused, waiting, touch, loading, onStart }: Props) {
+export function StatusTag({ status, driver, paused, waiting, touch, loading, heard, onStart }: Props) {
   const state = status?.state ?? "searching";
   const hint = waiting
     ? null
@@ -59,6 +61,9 @@ export function StatusTag({ status, driver, paused, waiting, touch, loading, onS
       <p className="meta">
         <span>Driver</span> {DRIVER_NAMES[driver]}
         {status?.stopped && <span className="stop"> · safety stop</span>}
+      </p>
+      <p className="heard" aria-live="polite">
+        {heard}
       </p>
       {waiting ? (
         <button className="button primary" onClick={onStart}>
