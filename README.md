@@ -10,7 +10,7 @@ A shopping cart that follows its shopper hands-free through a crowded store, in 
 
 ## What it does
 
-- **A store that moves.** Aisles, shelves, other shoppers and parked carts, from a fixed seed, so any walk can be shared as a link and replayed exactly.
+- **A store that moves.** Aisles, shelves and other shoppers, built from a seed. A link keeps the store, crowd and driver, and the results page replays its test walks exactly.
 - **A cart that only knows what it senses.** A 2D scan, a camera that finds people, and wheel odometry. It never reads the shopper's true position, so it can lose them, and the screen says when it does.
 - **Three drivers on the same walk.** Bug2, Dijkstra and A* follow the same shopper side by side. Tell the cart to wait, come closer, back off or keep left or right, and every driver obeys.
 - **Camera mode.** Your own camera, or a sample clip if you'd rather not. The cart locks onto one person by clothing colour, estimates distance, and follows on a raised arm or pauses on two. Video stays on the device.
@@ -78,7 +78,7 @@ The [walk sets](walks/README.md) explain how stores are kept apart between train
 
 ## Speed
 
-Measured on 2026-12-17 against the Compose containers on an Apple M1.
+Measured on an Apple M1: frame times in the browser on 2026-12-16, the decision bench natively, and the rest against the Compose containers on 2026-12-17.
 
 | Measure | Result | Target |
 |---|---|---|
