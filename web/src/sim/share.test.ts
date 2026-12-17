@@ -20,6 +20,12 @@ describe("links", () => {
     expect(fromLink(BASE + "?seed=12&crowd=nope")).toEqual({ ...DEFAULTS, seed: 12 });
   });
 
+  it("keep a hard walk, so replays from the results page are exact", () => {
+    const state = { seed: 1001565, crowd: "empty", driver: "bug2", hard: true } as const;
+    expect(fromLink(toLink(state, BASE))).toEqual(state);
+    expect(fromLink(BASE + "?hard=yes").hard).toBeUndefined();
+  });
+
   it("fall back to A* while the learned driver is training", () => {
     expect(fromLink(BASE + "?driver=learned").driver).toBe("astar");
   });

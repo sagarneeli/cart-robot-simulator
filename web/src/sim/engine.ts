@@ -17,8 +17,8 @@ const productColor = catalog.products.map((p) => departmentColor.get(p.departmen
 const productId = catalog.products.map((p) => p.id);
 
 /** A walk through store `seed`: the demo shopper walks by itself until the visitor moves. */
-export function openWalk(seed: number, crowd: Crowd, driver: DriverName) {
-  return Sim.fromWalk(JSON.stringify({ seed, crowd, hard: false, command: "follow" }), driver);
+export function openWalk(seed: number, crowd: Crowd, driver: DriverName, hard = false) {
+  return Sim.fromWalk(JSON.stringify({ seed, crowd, hard, command: "follow" }), driver);
 }
 
 /** The floor plan and products, for building the 3D store once. */

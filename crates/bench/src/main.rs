@@ -50,6 +50,26 @@ fn main() {
                 }
             }
         }
-        _ => eprintln!("usage: bench walks | bench run [--set tuning|final|commands] [--driver NAME] [--out FILE]"),
+        Some("results") => {
+            // The published results: every classic driver on the final walks.
+            // ponytail: the learned driver joins this file once it is trained.
+            let entries = load("final");
+            let drivers: Vec<_> = ["astar", "dijkstra", "bug2"]
+                .into_iter()
+                .map(|name| {
+                    let played = play(&entries, name);
+                    let walks: Vec<_> = played
+                        .iter()
+                        .map(|p| serde_json::json!({ "seed": p.entry.seed, "crowd": p.entry.crowd, "hard": p.entry.hard, "near": p.score.near, "lost": p.score.lost, "contacts": p.score.contacts, "safety_stops": p.score.safety_stops, "wrong_person_seconds": p.score.wrong_person_seconds }))
+                        .collect();
+                    serde_json::json!({ "driver": name, "summary": summarize(&played), "walks": walks })
+                })
+                .collect();
+            let json = serde_json::json!({ "set": "final", "learned": "training", "drivers": drivers });
+            let path = walks_dir().join("results.json");
+            std::fs::write(&path, serde_json::to_string(&json).expect("json") + "\n").expect("writable walks folder");
+            println!("{}", path.display());
+        }
+        _ => eprintln!("usage: bench walks | bench results | bench run [--set tuning|final|commands] [--driver NAME] [--out FILE]"),
     }
 }

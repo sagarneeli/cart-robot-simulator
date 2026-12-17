@@ -7,6 +7,7 @@ export interface WalkOptions {
   seed: number;
   crowd: Crowd;
   driver: DriverName;
+  hard?: boolean;
   reducedMotion: boolean;
 }
 
@@ -41,7 +42,7 @@ function read(sim: Sim): Frame {
 
 /** Runs one walk: loads the simulator, steps it on animation frames and reports status a few times a second. */
 export function useWalk(options: WalkOptions): Walk {
-  const { seed, crowd, reducedMotion } = options;
+  const { seed, crowd, reducedMotion, hard = false } = options;
   const sim = useRef<Sim | null>(null);
   const loop = useRef<WalkLoop | null>(null);
   const onFrame = useRef<Walk["onFrame"]["current"]>(null);
@@ -59,7 +60,7 @@ export function useWalk(options: WalkOptions): Walk {
     loadEngine()
       .then(() => {
         if (!alive) return;
-        const s = openWalk(seed, crowd, driver.current);
+        const s = openWalk(seed, crowd, driver.current, hard);
         sim.current = s;
         const l = new WalkLoop(s, { reducedMotion });
         loop.current = l;
@@ -105,7 +106,7 @@ export function useWalk(options: WalkOptions): Walk {
       sim.current = null;
       loop.current = null;
     };
-  }, [seed, crowd, reducedMotion]);
+  }, [seed, crowd, reducedMotion, hard]);
 
   useEffect(() => {
     sim.current?.setDriver(options.driver);

@@ -53,7 +53,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
   const [context, setContext] = useState<"ok" | "lost">("ok");
   const [glide, setGlide] = useState<"playing" | "done" | "skipped">(reducedMotion ? "skipped" : "playing");
   const [waiting, setWaiting] = useState(reducedMotion);
-  const walk = useWalk({ seed, crowd, driver, reducedMotion });
+  const walk = useWalk({ seed, crowd, driver, reducedMotion, hard: link.hard });
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const picture = useRef<(p: Uint8Array) => void>(null);
@@ -88,7 +88,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
   }, [walk.store, webgl, reducedMotion, walk.onFrame, walk.sim]);
 
   // The address bar is the link: it holds the store, crowd and driver, but not the walk.
-  useEffect(() => history.replaceState(history.state, "", toLink({ seed, crowd, driver })), [seed, crowd, driver]);
+  useEffect(() => history.replaceState(history.state, "", toLink({ seed, crowd, driver, hard: link.hard })), [seed, crowd, driver, link.hard]);
   useEffect(() => walk.sim.current?.command(command), [command, walk.store, walk.sim]);
 
   const say = (text: string) => {
@@ -220,6 +220,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
       data-view={view}
       data-seed={seed}
       data-crowd={crowd}
+      data-hard={!!link.hard}
       data-command={command}
       data-marks={marks.marks.length}
       data-glide={glide}

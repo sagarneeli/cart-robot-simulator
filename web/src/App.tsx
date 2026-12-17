@@ -5,6 +5,7 @@ import { useMedia, useRoute } from "./ui/media";
 
 // The camera screen and its vision code load only when that screen opens.
 const Camera = lazy(() => import("./ui/Camera"));
+const Results = lazy(() => import("./ui/Results"));
 
 export type ThemeName = "light" | "dark";
 
@@ -42,13 +43,9 @@ export function App() {
           <Camera />
         </Suspense>
       ) : (
-        <main className="later">
-          <div className="tag">
-            <h1>Results</h1>
-            <p>This screen is built after the store screen is approved.</p>
-            <a href="#/store">Back to the store</a>
-          </div>
-        </main>
+        <Suspense>
+          <Results />
+        </Suspense>
       )}
     </div>
   );

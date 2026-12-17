@@ -4,6 +4,8 @@ export interface LinkState {
   seed: number;
   crowd: Crowd;
   driver: DriverName;
+  /** One of the fast, hard walks from the test set; only replays use it. */
+  hard?: boolean;
 }
 
 export const DEFAULTS: LinkState = { seed: 7, crowd: "normal", driver: "astar" };
@@ -15,7 +17,7 @@ const DRIVERS: readonly string[] = ["bug2", "dijkstra", "astar"];
 /** A link to this store, crowd and driver. The seed picks the store. */
 export function toLink(state: LinkState, base = location.href) {
   const url = new URL(base);
-  url.search = new URLSearchParams({ seed: String(state.seed), crowd: state.crowd, driver: state.driver }).toString();
+  url.search = new URLSearchParams({ seed: String(state.seed), crowd: state.crowd, driver: state.driver, ...(state.hard ? { hard: "1" } : {}) }).toString();
   return url.toString();
 }
 
@@ -34,5 +36,6 @@ export function fromLink(href: string): LinkState {
     seed: q.has("seed") && Number.isInteger(seed) && seed >= 0 && seed < 2 ** 32 ? seed : DEFAULTS.seed,
     crowd: CROWDS.includes(crowd) ? (crowd as Crowd) : DEFAULTS.crowd,
     driver: DRIVERS.includes(driver) ? (driver as DriverName) : DEFAULTS.driver,
+    ...(q.get("hard") === "1" ? { hard: true } : {}),
   };
 }
