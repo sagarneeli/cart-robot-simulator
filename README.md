@@ -41,6 +41,8 @@ docker compose up --build --wait
 
 Open http://localhost:3000. Without an AI key, recipes and product names still work.
 
+The [demo guide](docs/demo-guide.md) has a two-minute tour.
+
 ## How it fits together
 
 ```mermaid
@@ -78,7 +80,18 @@ The [walk sets](walks/README.md) explain how stores are kept apart between train
 
 ## Speed
 
-Measured on an Apple M1: frame times in the browser, the decision bench natively, and the rest against the Compose containers on 2026-12-17.
+**Live site**, measured on 2026-12-17 from a home connection:
+
+| Measure | Result | Target |
+|---|---|---|
+| Shopping list without AI (k6, 4 users, 10 s, over the internet) | p50 36 ms, p95 64 ms, p99 75 ms | p95 under 100 ms |
+| First download | 0.44 MB | under 3 MB |
+| Lighthouse, mobile | performance 95 (median of 5, from 88 to 97), accessibility 100 | 90 and 95 |
+| AI shopping list | first line after 0.12 s, whole list after 5.4 s, in the one live run timed | |
+
+The browser suite passed against the live site in both themes (93 tests each).
+
+**Local**, measured on an Apple M1: frame times in the browser, the decision bench natively, and the rest against the Compose containers on 2026-12-17.
 
 | Measure | Result | Target |
 |---|---|---|
@@ -89,7 +102,7 @@ Measured on an Apple M1: frame times in the browser, the decision bench natively
 | Camera mode | 15 to 17 pictures a second | 15 |
 | Lighthouse, mobile | performance 90 (median of 3), accessibility 100 | 90 and 95 |
 
-The camera models (about 27 MB) load only when camera mode starts. Live-site numbers will be added after deployment.
+The camera models (about 13 MB, plus a 3.9 MB sample clip) load only when camera mode starts.
 
 ## Tests
 
