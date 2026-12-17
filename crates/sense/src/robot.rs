@@ -55,6 +55,11 @@ pub struct Report {
 }
 
 impl Robot {
+    /// Swaps the driver mid-walk; what the cart knows (pose, track) stays.
+    pub fn set_driver(&mut self, driver: Option<Box<dyn Driver>>) {
+        self.driver = driver;
+    }
+
     pub fn new(
         plan: &FloorPlan,
         start: Pose,

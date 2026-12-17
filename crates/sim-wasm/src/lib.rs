@@ -267,14 +267,22 @@ impl Sim {
         })
     }
 
-    /// Everyone but the shopper: x, y, heading, then top color r, g, b.
+    /// Everyone but the shopper, 17 numbers each: x, y, heading, speed,
+    /// hair, top, trousers and shoes as RGB, then height.
     pub fn people(&self) -> Vec<f32> {
         let t = self.world.truth();
         t.people
             .iter()
             .flat_map(|p| {
-                let c = p.looks.top;
-                [p.position.x as f32, p.position.y as f32, p.heading as f32, c[0], c[1], c[2]]
+                let mut v = vec![
+                    p.position.x as f32,
+                    p.position.y as f32,
+                    p.heading as f32,
+                    p.velocity.length() as f32,
+                ];
+                v.extend(p.looks.colors());
+                v.push(p.looks.height as f32);
+                v
             })
             .collect()
     }
@@ -286,6 +294,34 @@ impl Sim {
         for r in s.shelves.iter().chain(&s.checkouts) {
             out.extend([r.min.x, r.min.y, r.max.x, r.max.y].map(|v| v as f32));
         }
+        out
+    }
+
+    /// Changes the driver without restarting the walk.
+    #[wasm_bindgen(js_name = setDriver)]
+    pub fn set_driver(&mut self, name: &str) {
+        self.learned = !DRIVERS[..3].contains(&name);
+        self.driver_name = if self.learned { "learned".into() } else { name.into() };
+        self.robot.set_driver(driver(name));
+        self.waiting = false;
+    }
+
+    /// Product spots: x, y, product index into the catalog, aisle.
+    pub fn slots(&self) -> Vec<f32> {
+        self.world
+            .store()
+            .slots
+            .iter()
+            .flat_map(|s| [s.stand.x as f32, s.stand.y as f32, s.product as f32, s.aisle as f32])
+            .collect()
+    }
+
+    /// The shopper's clothes (hair, top, trousers, shoes as RGB) and height.
+    #[wasm_bindgen(js_name = shopperLooks)]
+    pub fn shopper_looks(&self) -> Vec<f32> {
+        let l = &self.world.truth().shopper.looks;
+        let mut out = l.colors().to_vec();
+        out.push(l.height as f32);
         out
     }
 
