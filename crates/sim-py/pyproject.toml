@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.8,<2"]
+build-backend = "maturin"
+
+[project]
+name = "sim-py"
+version = "0.1.0"
+requires-python = ">=3.13"
+description = "The cart robot simulator, stepped from Python for training."
+
+[tool.maturin]
+features = ["pyo3/extension-module"]

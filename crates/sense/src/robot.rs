@@ -21,6 +21,8 @@ pub struct Robot {
     /// Where the shopper was last thought to be.
     shopper: Vec2,
     current: Drive,
+    /// The latest perception: pose, track and goal.
+    last: (Pose, Track, Vec2),
 }
 
 /// Seconds out of sight before the cart starts looking elsewhere.
@@ -70,6 +72,7 @@ impl Robot {
             people: Vec::new(),
             shopper: start.position(),
             current: Drive::default(),
+            last: (start, Tracker::new(shopper_colors).idle(start.position()), start.position()),
         }
     }
 
@@ -95,6 +98,7 @@ impl Robot {
         } else {
             self.search.next(pose.position(), track.position)
         };
+        self.last = (pose, track.clone(), goal);
         (pose, track, goal)
     }
 
@@ -160,18 +164,32 @@ impl Robot {
     /// One full decision by a built-in driver.
     pub fn decide(&mut self, o: &Observation) -> Report {
         let (pose, track, goal) = self.perceive(o);
+        let mut driver = self.driver.take();
+        let decision =
+            driver.as_mut().map_or_else(Decision::default, |d| self.advise(o, d.as_mut()));
+        self.driver = driver;
+        let (drive, stopped) = self.check(decision.drive);
+        Report { pose, track, goal, drive, decision, stopped }
+    }
+
+    /// What a driver would do with the latest perception. Call it after `perceive`.
+    pub fn advise(&self, o: &Observation, driver: &mut dyn Driver) -> Decision {
+        let (pose, track, goal) = &self.last;
         let sensed = Sensed {
             observation: o,
-            pose,
-            track: &track,
-            goal,
+            pose: *pose,
+            track,
+            goal: *goal,
             plan: &self.plan,
             near: &self.near,
             current: self.current,
         };
-        let decision = self.driver.as_mut().map_or_else(Decision::default, |d| d.decide(&sensed));
-        let (drive, stopped) = self.check(decision.drive);
-        Report { pose, track, goal, drive, decision, stopped }
+        driver.decide(&sensed)
+    }
+
+    /// The latest perception: pose, track and goal.
+    pub fn last(&self) -> &(Pose, Track, Vec2) {
+        &self.last
     }
 
     /// Applies the safety stop to any wanted move. Call it once after `perceive`.

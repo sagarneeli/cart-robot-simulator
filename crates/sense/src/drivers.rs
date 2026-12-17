@@ -49,6 +49,8 @@ pub fn driver(name: &str) -> Option<Box<dyn Driver>> {
         "bug2" => Box::new(Follower::new(Bug2::default())),
         "dijkstra" => Box::new(Follower::new(MapRoute::new(false))),
         "astar" => Box::new(Follower::new(MapRoute::new(true))),
+        // The teacher for the learned driver: A*, using only what the cart senses.
+        "expert" => Box::new(Follower::new(MapRoute::new(true))),
         _ => return None,
     })
 }

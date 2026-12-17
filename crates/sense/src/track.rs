@@ -101,6 +101,19 @@ impl Tracker {
         Tracker { shopper: None, colors: shopper_colors, others: Vec::new() }
     }
 
+    /// The track before anything is seen: the shopper is where they started.
+    pub fn idle(&self, at: Vec2) -> Track {
+        let velocity = Vec2::default();
+        Track {
+            status: Status::Following,
+            confidence: 0.0,
+            position: at,
+            velocity,
+            unseen_seconds: 0.0,
+            others: vec![],
+        }
+    }
+
     pub fn update(&mut self, o: &Observation, pose: Pose) -> Track {
         self.update_with(o, pose, &[])
     }

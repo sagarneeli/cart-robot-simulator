@@ -115,6 +115,11 @@ impl World {
         self.shopper.position = shopper;
     }
 
+    /// Moves the shopper by hand, leaving the cart and its wheels alone.
+    pub fn move_shopper(&mut self, shopper: Vec2) {
+        self.shopper.position = shopper;
+    }
+
     /// Advances 20 ms with the visitor walking at a velocity.
     pub fn step(&mut self, shopper_velocity: Vec2, drive: Drive) {
         self.advance(shopper_velocity.at_most(VISITOR), drive);
