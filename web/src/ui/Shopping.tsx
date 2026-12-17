@@ -32,8 +32,10 @@ const name = (id: string) => PRODUCTS.get(id)?.name ?? id;
 async function askServer(question: string, onStep: (text: string) => void): Promise<Proposal> {
   const proposal: Proposal = { items: [], missing: [], notes: [], source: "ai" };
   let r: Response;
+  // The free server can take about a minute to wake; past that, give up rather than wait forever.
+  const signal = AbortSignal.timeout(90_000);
   try {
-    r = await fetch(`${API}/v1/assistant`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }) });
+    r = await fetch(`${API}/v1/assistant`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }), signal });
   } catch {
     proposal.notes.push("The assistant server is asleep or offline. Recipes and product names still work; try again in a minute for anything else.");
     return proposal;
@@ -45,6 +47,14 @@ async function askServer(question: string, onStep: (text: string) => void): Prom
   }
   const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";
+  try {
+    await readLines();
+  } catch {
+    proposal.notes.push("The connection dropped before the answer finished. Try again, or name a recipe.");
+  }
+  return proposal;
+
+  async function readLines() {
   for (;;) {
     const { value, done } = await reader.read();
     buffer += value ?? "";
@@ -58,7 +68,8 @@ async function askServer(question: string, onStep: (text: string) => void): Prom
       if (e.type === "note" && e.text) proposal.notes.push(e.text);
       if (e.type === "done") Object.assign(proposal, { source: e.source ?? "ai", missing: e.missing ?? [] });
     }
-    if (done) return proposal;
+    if (done) return;
+  }
   }
 }
 
@@ -121,7 +132,13 @@ export function Shopping({ store, shopper, onRoute }: Props) {
     setBusy(true);
     setStep("Asking the assistant…");
     setProposal(null);
-    const p = await askServer(q, setStep);
+    let answered = false;
+    const waking = setTimeout(() => !answered && setStep("Waking the assistant server. This can take up to a minute…"), 4000);
+    const p = await askServer(q, (text) => {
+      answered = true;
+      setStep(text);
+    });
+    clearTimeout(waking);
     setBusy(false);
     setStep(null);
     setProposal(p);

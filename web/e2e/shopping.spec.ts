@@ -69,6 +69,27 @@ test("recipes work while the server is asleep, and other questions say so", asyn
   await expect(panel(page).getByRole("listitem").first()).toBeVisible();
 });
 
+test("a reply cut off mid-way says so, and the list keeps working", async ({ page }) => {
+  await page.route("**/v1/assistant", (r) =>
+    r.fulfill({ contentType: "application/x-ndjson", body: '{"type": "step", "text": "Asking a free AI model"}\n{"type": "item", "id": "ap' }),
+  );
+  await visit(page);
+  await ask(page, "a picnic in the park");
+  await expect(panel(page)).toContainText(/connection dropped/i);
+  await ask(page, "bolognese");
+  await expect(panel(page).getByRole("listitem").first()).toBeVisible();
+});
+
+test("a slow server says it is waking up", async ({ page }) => {
+  await page.route("**/v1/assistant", async (r) => {
+    await new Promise((done) => setTimeout(done, 6000));
+    await r.fulfill({ contentType: "application/x-ndjson", body: '{"type": "done", "source": "ai", "missing": []}\n' });
+  });
+  await visit(page);
+  await ask(page, "a picnic in the park");
+  await expect(panel(page)).toContainText(/waking/i, { timeout: 5000 });
+});
+
 test("the voice notice comes before the microphone is used", async ({ page }) => {
   await page.addInitScript(() => {
     class Fake {
