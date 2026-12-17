@@ -11,6 +11,13 @@ test.describe("with a recorded clip of two people", () => {
     test.skip(info.project.name !== "desktop", "one run is enough");
     test.setTimeout(90_000);
     await start(page);
+    // A slow machine can first see the clip while both people are in it; the lock must start on the walker alone.
+    await expect
+      .poll(() => screen(page).evaluate((m) => m.dataset.people === "1" && m.dataset.targetX !== undefined && m.dataset.targetX !== ""), {
+        message: "locked onto the walker while alone",
+        timeout: 30_000,
+      })
+      .toBe(true);
     let both = 0;
     for (let i = 0; i < 120; i++) {
       const [people, x] = await screen(page).evaluate((m) => [Number(m.dataset.people), Number(m.dataset.targetX)]);
