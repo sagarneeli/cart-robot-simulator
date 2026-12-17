@@ -829,6 +829,148 @@ option:disabled {
   translate: -50% -50%;
 }
 
+/* ---- Camera mode */
+
+.camera-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  padding: calc(84px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
+}
+
+.camera-screen .stage {
+  position: relative;
+  min-height: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #101418;
+}
+
+.camera-screen .stage[hidden] {
+  display: none;
+}
+
+.camera-screen video,
+.camera-screen .boxes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.camera-screen .mirror video,
+.camera-screen .mirror .boxes {
+  transform: scaleX(-1);
+}
+
+.camera-intro {
+  grid-column: 1 / -1;
+  align-self: center;
+  justify-self: center;
+  max-width: 52ch;
+  padding: 20px 24px 22px 36px;
+}
+
+.camera-intro h1 {
+  margin: 0 0 10px;
+  font: 600 32px/1.05 var(--figures);
+}
+
+.camera-intro p {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+
+.camera-intro .buttons,
+.camera-panel .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.camera-panel {
+  align-self: start;
+  display: grid;
+  gap: 10px;
+  max-height: 100%;
+  overflow: auto;
+}
+
+.camera-panel p {
+  margin: 0;
+}
+
+.camera-panel .measure {
+  margin: 0 0 4px;
+}
+
+.camera-panel .measure strong {
+  font: 600 46px/1 var(--figures);
+  font-variant-numeric: tabular-nums;
+}
+
+.camera-screen .button {
+  margin-top: 0;
+}
+
+.camera-panel .status-row .rate {
+  margin-left: auto;
+  color: var(--ink-2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.camera-panel .status-row:not([data-on="true"]) .dot {
+  background: var(--ink-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink-2) 18%, transparent);
+}
+
+.camera-screen .fine {
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.camera-panel .hint {
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.camera-panel .floor {
+  width: 100%;
+  height: 190px;
+  border: 1px solid var(--tag-line);
+  border-radius: 3px;
+}
+
+@media (max-width: 760px) {
+  .camera-screen {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(200px, 46dvh) auto;
+    overflow: auto;
+    padding-top: calc(78px + var(--safe-top));
+  }
+
+  .camera-screen:has(.camera-intro) {
+    grid-template-rows: auto;
+  }
+
+  .camera-panel {
+    max-height: none;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .camera-screen {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: none;
+  }
+}
+
 /* ---- Tablets and phones */
 
 @media (max-width: 640px) {

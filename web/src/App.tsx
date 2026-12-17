@@ -1,7 +1,10 @@
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { StoreScreen } from "./store/StoreScreen";
 import { useMedia, useRoute } from "./ui/media";
+
+// The camera screen and its vision code load only when that screen opens.
+const Camera = lazy(() => import("./ui/Camera"));
 
 export type ThemeName = "light" | "dark";
 
@@ -34,10 +37,14 @@ export function App() {
       </header>
       {route === "store" ? (
         <StoreScreen theme={theme} />
+      ) : route === "camera" ? (
+        <Suspense>
+          <Camera />
+        </Suspense>
       ) : (
         <main className="later">
           <div className="tag">
-            <h1>{route === "camera" ? "Camera mode" : "Results"}</h1>
+            <h1>Results</h1>
             <p>This screen is built after the store screen is approved.</p>
             <a href="#/store">Back to the store</a>
           </div>

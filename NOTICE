@@ -1,0 +1,16 @@
+Cart Robot Simulator
+Copyright 2026 Sagar Neeli
+
+This project includes third-party material:
+
+- MediaPipe Tasks Vision (@mediapipe/tasks-vision 1.4.0), Apache License 2.0,
+  https://github.com/google-ai-edge/mediapipe
+- EfficientDet-Lite0 person detector (efficientdet_lite0, float16, version 1),
+  Apache License 2.0, https://github.com/google/automl/tree/master/efficientdet
+- MediaPipe Pose Landmarker lite (BlazePose GHUM 3D), Apache License 2.0 per its model card,
+  https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+- Sample clip web/public/samples/walk.webm and test fixture web/e2e/fixtures/two-people.mjpeg:
+  "Kobuleti2025ispani-walking" by Vitaly Zdanevich, CC BY 4.0,
+  https://commons.wikimedia.org/wiki/File:Kobuleti2025ispani-walking.webm
+  Changes: cut to 20 s, scaled and re-encoded; the fixture adds a recoloured, enlarged copy
+  of the walker as a second person.
