@@ -1,0 +1,15 @@
+.claude/
+.superpowers/
+.env
+.env.*
+!.env.example
+target/
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.onnx
+runs/
+test-results/
+playwright-report/
+.DS_Store
