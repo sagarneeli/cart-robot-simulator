@@ -1,0 +1,22 @@
+// Records a short clip of the store: node e2e/clip.mjs <dir>
+import { chromium } from "@playwright/test";
+const dir = process.argv[2];
+const browser = await chromium.launch({ args: ["--use-angle=metal", "--ignore-gpu-blocklist"] });
+const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, recordVideo: { dir, size: { width: 1280, height: 800 } } });
+const page = await context.newPage();
+await page.goto(process.env.URL ?? "http://localhost:5180/");
+await page.waitForTimeout(6500);
+await page.keyboard.down("ArrowUp");
+await page.waitForTimeout(1800);
+await page.keyboard.down("ArrowLeft");
+await page.waitForTimeout(900);
+await page.keyboard.up("ArrowLeft");
+await page.waitForTimeout(1500);
+await page.keyboard.up("ArrowUp");
+await page.getByRole("combobox", { name: "View" }).selectOption("above");
+await page.waitForTimeout(3000);
+await page.getByRole("combobox", { name: "View" }).selectOption("behind");
+await page.getByRole("button", { name: "Switch to the dark theme" }).click();
+await page.waitForTimeout(3500);
+await context.close();
+await browser.close();

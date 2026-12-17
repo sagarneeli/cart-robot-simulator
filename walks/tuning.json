@@ -1,0 +1,905 @@
+{
+  "set": "tuning",
+  "walks": [
+    {
+      "seed": 1000016,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000033,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000036,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000058,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000069,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000070,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000075,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000083,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000085,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000100,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000105,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000109,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000118,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000137,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000140,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000146,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000148,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000150,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000166,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000180,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000183,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000197,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000205,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000209,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000218,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000232,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000233,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000244,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000252,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000284,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000301,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000308,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000315,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000323,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000333,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000350,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000351,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000360,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000366,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000371,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000384,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000412,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000423,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000434,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000439,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000441,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000449,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000464,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000467,
+      "crowd": "empty",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000484,
+      "crowd": "empty",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000488,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000489,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000500,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000503,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000504,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000505,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000513,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000514,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000544,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000555,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000560,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000567,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000592,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000593,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000613,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000633,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000639,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000641,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000652,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000659,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000669,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000670,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000676,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000678,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000679,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000713,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000718,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000720,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000724,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000735,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000736,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000740,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000762,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000770,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000806,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000810,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000818,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000834,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000836,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000849,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000854,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000872,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000873,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000904,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000920,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1000931,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000957,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000964,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000979,
+      "crowd": "normal",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1000990,
+      "crowd": "normal",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001018,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001019,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001021,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001041,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001053,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001076,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001093,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001096,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001097,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001098,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001101,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001102,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001108,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001116,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001136,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001148,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001149,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001150,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001151,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001165,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001184,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001219,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001222,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001228,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001233,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001241,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001246,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001250,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001254,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001264,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001270,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001272,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001294,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001308,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001312,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001328,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001330,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001358,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001361,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001363,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001367,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001371,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001385,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001386,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001396,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    },
+    {
+      "seed": 1001419,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001450,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001483,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001494,
+      "crowd": "busy",
+      "hard": false,
+      "command": "follow"
+    },
+    {
+      "seed": 1001498,
+      "crowd": "busy",
+      "hard": true,
+      "command": "follow"
+    }
+  ]
+}

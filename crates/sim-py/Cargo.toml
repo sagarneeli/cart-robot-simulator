@@ -1,0 +1,18 @@
+[package]
+name = "sim-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "sim_py"
+crate-type = ["cdylib"]
+
+[dependencies]
+sense = { path = "../sense" }
+sim = { path = "../sim" }
+pyo3 = "0.30"
+numpy = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

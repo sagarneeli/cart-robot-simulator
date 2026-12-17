@@ -1,0 +1,25 @@
+[project]
+name = "assistant"
+version = "0.1.0"
+description = "Shopping lists for the cart robot simulator: known recipes first, a free AI model only when nothing matches."
+requires-python = "==3.13.*"
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "httpx>=0.28",
+    "prometheus-client>=0.23",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "testcontainers>=4.13"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["container: runs the real image with Docker"]
