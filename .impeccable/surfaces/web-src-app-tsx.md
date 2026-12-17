@@ -26,3 +26,11 @@ FIRST VIEWPORT: The 3D store is full bleed, with the camera behind and above the
 FORM: Pinned whole by the approved spec. seed: none (pinned) "a clean scale model of a store in daylight, with matte shelves and soft shadows. Labels look like shelf-edge tags. Color is kept for what the cart senses and plans... The dark theme is the same store after closing." Signature moments: the opening glide down from above to behind the shopper (skipped by any key or tap, and by reduced motion); a scanner fan that sweeps; a path that draws itself ahead of the cart. Motion grammar: exponential ease-out, 600 to 900 ms camera moves, no shake.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Cited deviations (owner-approved captures, 2026-12-17)
+
+- Sensing layers are on at first load. The owner approved the screenshots and clip with them on; the scan, lock and path are what makes the opening read as a robot following someone.
+- The wordmark sits top left with the status tag below it; the screen tabs and theme switch stay top right. Approved in the captures.
+- On phones the rail wraps to two rows with icon-only Sensing and Pause (names kept for screen readers) instead of scrolling, so no control is hidden off-screen; the take-over hint is dropped because the thumb stick explains itself; the cart camera tag is hidden for space.
+- Browsers without customizable select (Safari, Firefox today) show the closed menu styled and the open list native, which keeps their keyboard and screen-reader behavior.
+- People and products are muted in the drawing only; the simulator's clothing colors (which the cart's camera and tracker use) are unchanged, and the cart camera tag shows them as the cart sees them.

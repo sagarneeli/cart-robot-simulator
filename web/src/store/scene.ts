@@ -59,9 +59,15 @@ const MAX_PEOPLE = 64;
 const SENSE = { scan: 0x1aa6a3, lock: 0xe2a11b, path: 0x2f5bd3, stop: 0xd0583e };
 
 const LOOK: Record<Theme, { sky: number; ground: number; sun: number; hemi: number; night: number; strip: number; background: number; floor: number; shelf: number; board: number }> = {
-  light: { sky: 0xf2f4f6, ground: 0xb7ab97, sun: 2.6, hemi: 1.15, night: 0, strip: 0, background: 0xe6e2da, floor: 0xddd7cc, shelf: 0xf1eee8, board: 0xc9a77a },
-  dark: { sky: 0x5d6f8a, ground: 0x1b1e24, sun: 0, hemi: 0.32, night: 1.25, strip: 1, background: 0x12161c, floor: 0x8f8a82, shelf: 0xb9b6b0, board: 0x8a7458 },
+  light: { sky: 0xf4f5f6, ground: 0xc9c5bd, sun: 2.6, hemi: 1.15, night: 0, strip: 0, background: 0xe6e2da, floor: 0xddd7cc, shelf: 0xf1eee8, board: 0xc9a77a },
+  dark: { sky: 0x6e6860, ground: 0x1f1d1b, sun: 0, hemi: 0.32, night: 1.25, strip: 1, background: 0x12161c, floor: 0x8f8a82, shelf: 0xb9b6b0, board: 0x8a7458 },
 };
+
+/** Like a scale-model figure: clothes keep their hue but give up most of their color, so only the cart's senses are saturated. */
+const MODEL_GREY = new THREE.Color(0xb9b3a8);
+function mute(c: THREE.Color) {
+  return c.lerp(MODEL_GREY, 0.62);
+}
 
 const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -100,7 +106,7 @@ export function createScene(canvas: HTMLCanvasElement, store: StoreData, options
   // ---- Light: a skylight sun by day, cool ceiling strips after closing.
   const hemi = new THREE.HemisphereLight(LOOK.light.sky, LOOK.light.ground, LOOK.light.hemi);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfff3df, LOOK.light.sun);
+  const sun = new THREE.DirectionalLight(0xfffaf1, LOOK.light.sun);
   sun.position.set(-9, 20, 7);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -110,7 +116,7 @@ export function createScene(canvas: HTMLCanvasElement, store: StoreData, options
   sun.shadow.normalBias = 0.03;
   sun.shadow.radius = 4;
   scene.add(sun);
-  const night = new THREE.DirectionalLight(0xcfdcff, 0);
+  const night = new THREE.DirectionalLight(0xf2ebe0, 0);
   night.position.set(2, 22, -3);
   night.castShadow = true;
   night.shadow.mapSize.set(1024, 1024);
@@ -233,17 +239,17 @@ export function createScene(canvas: HTMLCanvasElement, store: StoreData, options
       const ly = y + side[1] * 0.09 * sign;
       e.set(0, facing, swing * sign, "YXZ");
       legs.setMatrixAt(i * 2 + n, m.compose(at(lx, ly, 0.4 * k), q.setFromEuler(e), s.set(k, k, k)));
-      legs.setColorAt(i * 2 + n, color.setRGB(looks[o + 6], looks[o + 7], looks[o + 8], THREE.SRGBColorSpace));
+      legs.setColorAt(i * 2 + n, mute(color.setRGB(looks[o + 6], looks[o + 7], looks[o + 8], THREE.SRGBColorSpace)));
     }
     e.set(0, facing, 0, "YXZ");
     q.setFromEuler(e);
     const bob = Math.abs(Math.cos(stride[i])) * 0.02 * Math.min(1, speed);
     torsos.setMatrixAt(i, m.compose(at(x, y, 1.08 * k + bob), q, s.set(k * 0.9, k, k * 1.15)));
-    torsos.setColorAt(i, color.setRGB(looks[o + 3], looks[o + 4], looks[o + 5], THREE.SRGBColorSpace));
+    torsos.setColorAt(i, mute(color.setRGB(looks[o + 3], looks[o + 4], looks[o + 5], THREE.SRGBColorSpace)));
     heads.setMatrixAt(i, m.compose(at(x, y, 1.55 * k + bob), q, s.set(k, k, k)));
     heads.setColorAt(i, skin[(Math.floor(looks[o + 12] * 997) + i) % skin.length]);
     hairs.setMatrixAt(i, m.compose(at(x, y, 1.565 * k + bob), q, s.set(k, k, k)));
-    hairs.setColorAt(i, color.setRGB(looks[o], looks[o + 1], looks[o + 2], THREE.SRGBColorSpace));
+    hairs.setColorAt(i, mute(color.setRGB(looks[o], looks[o + 1], looks[o + 2], THREE.SRGBColorSpace)));
   }
 
   // ---- The cart.
@@ -617,7 +623,7 @@ function fillShelves(store: StoreData) {
       if (d < bestD) [best, bestD] = [s, d];
     }
     // Muted, like printed packaging under store light; the cart's senses keep the strong colors.
-    return new THREE.Color(best?.color ?? "#999999").offsetHSL(0, -0.22, 0.06);
+    return new THREE.Color(best?.color ?? "#999999").offsetHSL(0, -0.36, 0.08);
   };
   for (const r of store.shelves) {
     const along = r.x1 - r.x0 >= r.y1 - r.y0 ? "x" : "y";
@@ -684,12 +690,12 @@ function buildCart(keep: <T extends { dispose(): void }>(x: T) => T) {
     group.add(w);
     wheels.push(w);
   }
-  const basketGeometry = keep(new THREE.BoxGeometry(CART_LENGTH * 0.9, 0.46, CART_WIDTH * 0.86, 6, 3, 5));
+  const basketGeometry = keep(new THREE.BoxGeometry(CART_LENGTH * 0.9, 0.46, CART_WIDTH * 0.86));
   const basket = new THREE.Mesh(basketGeometry, glass);
   basket.position.y = 0.48;
   basket.castShadow = true;
   group.add(basket);
-  const mesh = new THREE.LineSegments(keep(new THREE.WireframeGeometry(basketGeometry)), wire);
+  const mesh = new THREE.LineSegments(keep(basketWires(CART_LENGTH * 0.9, 0.46, CART_WIDTH * 0.86)), wire);
   mesh.position.copy(basket.position);
   group.add(mesh);
   const handle = new THREE.Mesh(keep(new THREE.CylinderGeometry(0.018, 0.018, CART_WIDTH * 0.86, 10)), metal);
@@ -706,4 +712,29 @@ function buildCart(keep: <T extends { dispose(): void }>(x: T) => T) {
   lens.position.set(MOUNT, 0.445, 0);
   group.add(lens);
   return { group, wheels, light: lightMaterial };
+}
+
+/** A wire basket: vertical and horizontal wires on the four sides and the floor, every 8 cm. */
+function basketWires(l: number, h: number, w: number) {
+  const p: number[] = [];
+  const line = (a: number[], b: number[]) => p.push(...a, ...b);
+  const [x0, x1, y0, y1, z0, z1] = [-l / 2, l / 2, -h / 2, h / 2, -w / 2, w / 2];
+  for (let x = x0; x <= x1 + 1e-6; x += l / Math.round(l / 0.08)) {
+    line([x, y0, z0], [x, y1, z0]);
+    line([x, y0, z1], [x, y1, z1]);
+    line([x, y0, z0], [x, y0, z1]);
+  }
+  for (let z = z0; z <= z1 + 1e-6; z += w / Math.round(w / 0.08)) {
+    line([x0, y0, z], [x0, y1, z]);
+    line([x1, y0, z], [x1, y1, z]);
+  }
+  for (let y = y0; y <= y1 + 1e-6; y += h / 4) {
+    line([x0, y, z0], [x1, y, z0]);
+    line([x0, y, z1], [x1, y, z1]);
+    line([x0, y, z0], [x0, y, z1]);
+    line([x1, y, z0], [x1, y, z1]);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+  return g;
 }

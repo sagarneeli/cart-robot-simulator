@@ -222,7 +222,7 @@ export function StoreScreen({ theme }: { theme: Theme }) {
         />
       </div>
       <div className="hud hud-bottom">
-        {!touch && <CameraTag onPicture={picture} />}
+        <CameraTag onPicture={picture} />
         <Rail
           driver={driver}
           crowd={crowd}

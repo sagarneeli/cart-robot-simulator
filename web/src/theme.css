@@ -16,6 +16,7 @@
   --ui: "Barlow Semi Condensed", system-ui, sans-serif;
   --figures: "Barlow Condensed", "Barlow Semi Condensed", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%234b545d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -37,6 +38,7 @@
   --path: #7f9cff;
   --stop: #ff8a6b;
   --focus: #9db2ff;
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23b9b4aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
 * {
@@ -397,9 +399,9 @@ select {
   white-space: nowrap;
   padding: 0 30px 0 10px;
   min-width: 112px;
-  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
-  background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
-  background-size: 5px 5px;
+  background-image: var(--chevron);
+  background-position: calc(100% - 9px) 50%;
+  background-size: 16px 16px;
   background-repeat: no-repeat;
 }
 
@@ -423,17 +425,10 @@ option:disabled {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background-image: none;
-    padding-right: 10px;
   }
 
   select::picker-icon {
-    color: var(--ink-2);
-    transition: rotate 0.2s var(--ease);
-  }
-
-  select:open::picker-icon {
-    rotate: 180deg;
+    display: none;
   }
 
   ::picker(select) {
@@ -567,9 +562,16 @@ option:disabled {
 
 /* ---- Tablets and phones */
 
-@media (max-width: 900px) {
+@media (max-width: 640px) {
   .camera-tag {
     display: none;
+  }
+}
+
+/* On touch screens wide enough for the camera tag, the thumb stick sits above it. */
+@media (pointer: coarse) and (min-width: 641px) {
+  .stick {
+    bottom: calc(232px + var(--safe-bottom));
   }
 }
 
@@ -626,7 +628,8 @@ option:disabled {
 
   select {
     min-width: 0;
-    padding-inline: 8px;
+    padding-inline: 8px 26px;
+    background-position: calc(100% - 6px) 50%;
   }
 
   .button {
