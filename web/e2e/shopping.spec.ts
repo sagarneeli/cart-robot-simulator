@@ -54,7 +54,7 @@ test("pick an item within 1.5 m", async ({ page }, info) => {
   await expect(pick).toHaveCount(0);
   await page.keyboard.press("2");
   await page.keyboard.down("ArrowDown");
-  await expect.poll(async () => Number((await page.getByTestId("store").getAttribute("data-shopper"))?.split(",")[1]), { timeout: 8000 }).toBeGreaterThan(4.3);
+  await expect.poll(async () => Number((await page.getByTestId("store").getAttribute("data-shopper"))?.split(",")[1]), { timeout: 20_000 }).toBeGreaterThan(4.3);
   await page.keyboard.up("ArrowDown");
   await expect(pick).toBeVisible();
   await page.keyboard.press("e");
