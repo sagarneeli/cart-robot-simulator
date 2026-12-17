@@ -61,6 +61,16 @@ impl Scorer {
         self.last = (t.contact, t.bumped, stopped);
     }
 
+    /// The score so far, without ending the run.
+    pub fn snapshot(&self) -> Score {
+        Score {
+            near: self.near as f64 / self.steps.max(1) as f64,
+            lost: self.longest as f64 * STEP > LOST_AFTER + 1e-9,
+            wrong_person_seconds: self.wrong as f64 * STEP,
+            ..self.score.clone()
+        }
+    }
+
     pub fn finish(self) -> Score {
         Score {
             near: self.near as f64 / self.steps.max(1) as f64,
@@ -69,6 +79,26 @@ impl Scorer {
             ..self.score
         }
     }
+}
+
+/// Plays a walk with a built-in driver and returns the world's fingerprint
+/// after every second, to compare native code with WebAssembly.
+pub fn trace(walk: &Walk, driver: Option<Box<dyn Driver>>) -> Vec<u64> {
+    let mut world = World::new(walk.spec);
+    let t = world.truth();
+    let mut robot = Robot::new(&world.plan(), t.cart, t.shopper.looks.colors(), driver);
+    let mut drive = sense::Drive::default();
+    let mut out = Vec::new();
+    for (i, to) in walk.path.iter().enumerate() {
+        if i % 5 == 0 {
+            drive = robot.decide(&world.observe(walk.command)).drive;
+        }
+        world.step_toward(*to, drive);
+        if (i + 1) % 50 == 0 {
+            out.push(world.hash());
+        }
+    }
+    out
 }
 
 /// Plays a walk with a built-in driver and scores it.

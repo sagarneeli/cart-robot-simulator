@@ -13,3 +13,5 @@ runs/
 test-results/
 playwright-report/
 .DS_Store
+.tools/
+web/src/sim/pkg/

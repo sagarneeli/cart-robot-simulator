@@ -86,6 +86,13 @@ pub fn make_sets() -> [WalkFile; 3] {
     [file("tuning", tuning), file("final", last), file("commands", commands)]
 }
 
+/// Fingerprints of one walk after every second.
+pub fn trace(e: &Entry, name: &str) -> Vec<u64> {
+    let mut walk = scripted_walk(e.seed, crowd(&e.crowd), e.hard);
+    walk.command = command(&e.command);
+    sim::score::trace(&walk, driver(name))
+}
+
 #[derive(Serialize, Deserialize)]
 pub struct Played {
     pub entry: Entry,

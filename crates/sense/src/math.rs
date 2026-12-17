@@ -153,6 +153,15 @@ impl Rng {
     }
 }
 
+/// Cosine and sine that give the same bits in native code and WebAssembly.
+pub fn cos(x: f64) -> f64 {
+    libm::cos(x)
+}
+
+pub fn sin(x: f64) -> f64 {
+    libm::sin(x)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

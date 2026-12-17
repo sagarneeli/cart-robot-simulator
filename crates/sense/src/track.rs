@@ -59,8 +59,8 @@ impl Filter {
         self.position = self.position + self.velocity * t;
         let [a, b, c] = self.p;
         self.p = [
-            a + 2.0 * t * b + t * t * c + q * t.powi(4) / 4.0,
-            b + t * c + q * t.powi(3) / 2.0,
+            a + 2.0 * t * b + t * t * c + q * (t * t) * (t * t) / 4.0,
+            b + t * c + q * t * t * t / 2.0,
             c + q * t * t,
         ];
         if self.unseen > 8 {
@@ -141,7 +141,7 @@ impl Tracker {
         for (s, (at, spread, colors)) in seen.iter().enumerate() {
             let shopper_gap = color_gap(colors, &self.colors);
             if shopper_gap < DIFFERENT {
-                let fit = (shopper_gap / SAME).powi(2);
+                let fit = sq(shopper_gap / SAME);
                 match &self.shopper {
                     None => pairs.push((fit, 0, s)),
                     Some(f) => {
@@ -150,7 +150,7 @@ impl Tracker {
                         let reach = 0.6 + 1.6 * f.unseen as f64 * DECIDE;
                         if off < reach {
                             let spread = (f.p[0] + spread * spread).sqrt().max(reach / 4.0);
-                            pairs.push(((off / spread).powi(2) + fit, 0, s));
+                            pairs.push((sq(off / spread) + fit, 0, s));
                         }
                     }
                 }
@@ -160,7 +160,7 @@ impl Tracker {
                 let gap = color_gap(colors, &f.colors);
                 if off < 0.8 && gap < DIFFERENT * 1.4 {
                     let spread = (f.p[0] + spread * spread).sqrt();
-                    pairs.push(((off / spread).powi(2) + (gap / SAME).powi(2), i + 1, s));
+                    pairs.push((sq(off / spread) + sq(gap / SAME), i + 1, s));
                 }
             }
         }
@@ -236,4 +236,9 @@ impl Tracker {
             others,
         }
     }
+}
+
+/// A square, the same in native code and WebAssembly.
+fn sq(x: f64) -> f64 {
+    x * x
 }

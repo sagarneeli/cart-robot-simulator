@@ -218,7 +218,7 @@ impl Stores {
             })
         });
         let n = drives.len();
-        Ok(PyArray1::from_vec(py, drives.concat()).reshape([n, 2])?)
+        PyArray1::from_vec(py, drives.concat()).reshape([n, 2])
     }
 
     /// Applies one decision (speed, turn) per store, through the safety stop,

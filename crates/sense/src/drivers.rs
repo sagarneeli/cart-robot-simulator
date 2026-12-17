@@ -226,7 +226,14 @@ impl<R: Route> Follower<R> {
         let turn = (2.5 * aim).clamp(-TOP_TURN, TOP_TURN);
         let pace = if seen { s.track.velocity.length() * 0.6 } else { 0.0 };
         let mut speed = (1.2 * to_go + pace).min(TOP_SPEED);
-        speed *= if aim.abs() > 1.0 { 0.0 } else { aim.cos().powi(2) };
+        speed *= if aim.abs() > 1.0 {
+            0.0
+        } else {
+            {
+                let c = libm::cos(aim);
+                c * c
+            }
+        };
         Decision {
             drive: Drive { speed, turn },
             path: self.path.clone(),

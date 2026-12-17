@@ -19,6 +19,20 @@ fn main() {
                 println!("{}: {} walks", path.display(), file.walks.len());
             }
         }
+        Some("hashes") => {
+            // Fingerprints after every second for the first 30 tuning walks.
+            let entries: Vec<_> = load("tuning").into_iter().take(30).collect();
+            let mut all = serde_json::Map::new();
+            for name in ["bug2", "dijkstra", "astar"] {
+                let runs: Vec<Vec<String>> = entries
+                    .iter()
+                    .map(|e| bench::trace(e, name).into_iter().map(|h| h.to_string()).collect())
+                    .collect();
+                all.insert(name.into(), serde_json::json!(runs));
+            }
+            let json = serde_json::json!({ "walks": entries, "hashes": all });
+            println!("{}", serde_json::to_string(&json).expect("json"));
+        }
         Some("run") => {
             let set = flag("--set").unwrap_or_else(|| "tuning".into());
             let names = flag("--driver").map_or(vec!["bug2".into(), "dijkstra".into(), "astar".into()], |d| vec![d]);
