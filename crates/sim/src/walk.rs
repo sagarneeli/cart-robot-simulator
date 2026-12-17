@@ -19,10 +19,49 @@ pub struct Walk {
     pub path: Vec<Vec2>,
 }
 
+/// Which walks a floor plan may be used for. Splitting by floor plan, not by
+/// seed, means no store is seen in training and then again in a test.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Set {
+    Training,
+    Tuning,
+    Final,
+}
+
+/// The style of store a walk's seed picks.
+fn style_of(seed: u64) -> Style {
+    [Style::Market, Style::Corner, Style::Warehouse][Rng::new(seed, 2).below(3)]
+}
+
+/// A fingerprint of the floor plan a walk's seed gives.
+pub fn plan_hash(seed: u64) -> u64 {
+    let store = generate(&StoreSpec { seed, style: style_of(seed), crowd: Crowd::Empty });
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    let rects = store.shelves.iter().chain(&store.checkouts);
+    for v in rects.flat_map(|r| [r.min.x, r.min.y, r.max.x, r.max.y]) {
+        h = (h ^ v.to_bits()).wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    h
+}
+
+pub fn set_of(seed: u64) -> Set {
+    match plan_hash(seed) % 10 {
+        8 => Set::Tuning,
+        9 => Set::Final,
+        _ => Set::Training,
+    }
+}
+
+/// Seeds whose floor plans are only for training.
+pub fn training_seeds() -> impl Iterator<Item = u64> {
+    (1..).filter(|s| set_of(*s) == Set::Training)
+}
+
 /// Somebody shopping: shelf to shelf, with stops, sharp turns and changes of mind.
 pub fn scripted_walk(seed: u64, crowd: Crowd, hard: bool) -> Walk {
     let mut rng = Rng::new(seed, 2);
     let style = [Style::Market, Style::Corner, Style::Warehouse][rng.below(3)];
+    debug_assert_eq!(style, style_of(seed));
     let spec = StoreSpec { seed, style, crowd };
     let store = generate(&spec);
     let ways = Grid::new(&plan_of(&store), 0.45, 0.2);

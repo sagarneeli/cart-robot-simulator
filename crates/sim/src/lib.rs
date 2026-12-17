@@ -6,6 +6,7 @@ pub mod catalog;
 pub mod detect;
 pub mod people;
 pub mod scan;
+pub mod score;
 pub mod store;
 pub mod walk;
 pub mod world;
