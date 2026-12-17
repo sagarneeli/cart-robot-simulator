@@ -54,6 +54,32 @@ impl Grid {
         (0..self.blocked.len()).filter(|i| !self.blocked[*i]).min_by_key(far)
     }
 
+    /// Blocks the squares around some points, and returns the ones it changed.
+    pub fn mark(&mut self, points: &[Vec2], radius: f64) -> Vec<usize> {
+        let mut changed = Vec::new();
+        let reach = (radius / self.cell).ceil() as i32;
+        for p in points {
+            let i = self.index(*p);
+            let (x, y) = ((i % self.width) as i32, (i / self.width) as i32);
+            for yy in (y - reach).max(0)..=(y + reach).min(self.height as i32 - 1) {
+                for xx in (x - reach).max(0)..=(x + reach).min(self.width as i32 - 1) {
+                    let n = yy as usize * self.width + xx as usize;
+                    if !self.blocked[n] && (self.center(n) - *p).length() < radius {
+                        self.blocked[n] = true;
+                        changed.push(n);
+                    }
+                }
+            }
+        }
+        changed
+    }
+
+    pub fn unmark(&mut self, changed: &[usize]) {
+        for i in changed {
+            self.blocked[*i] = false;
+        }
+    }
+
     /// Whether a straight walk between two points crosses no blocked square.
     pub fn clear(&self, a: Vec2, b: Vec2) -> bool {
         let steps = ((b - a).length() / (self.cell * 0.5)).ceil().max(1.0) as usize;

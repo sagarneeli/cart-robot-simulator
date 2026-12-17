@@ -53,7 +53,11 @@ pub fn plan_of(store: &Store) -> FloorPlan {
 
 impl World {
     pub fn new(spec: StoreSpec) -> World {
-        let store = generate(&spec);
+        World::in_store(generate(&spec), &spec)
+    }
+
+    /// Opens any store, such as a small one made for a test.
+    pub fn in_store(store: Store, spec: &StoreSpec) -> World {
         let plan = plan_of(&store);
         let ways = Grid::new(&plan, 0.4, 0.2);
         let mut rng = Rng::new(spec.seed, 3);

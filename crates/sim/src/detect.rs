@@ -2,7 +2,7 @@
 
 use crate::math::{vec2, wrap, Rng, Vec2};
 use crate::people::{Person, PERSON};
-use crate::scan::{hit_box, hit_circle};
+use crate::scan::hit_circle;
 use crate::store::Store;
 use sense::{Detection, Pose, SCAN_RANGE, VIEW_ANGLE};
 
@@ -25,7 +25,7 @@ pub fn people_seen(
         let in_view = |to: Vec2| {
             let (dir, length) = ((to - from).unit(), (to - from).length());
             let nearer = |hit: Option<f64>| hit.is_some_and(|h| h < length);
-            let hidden = store.shelves.iter().any(|r| nearer(hit_box(from, dir, r)));
+            let hidden = store.shelves.iter().any(|r| nearer(r.hit(from, dir)));
             let mut others = people.iter().enumerate().filter(|(j, _)| *j != i);
             !hidden
                 && !others.any(|(_, o)| {

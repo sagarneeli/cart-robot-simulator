@@ -2,7 +2,7 @@
 
 use crate::math::Vec2;
 use crate::people::{Person, PERSON};
-use crate::scan::{hit_box, hit_circle, hit_wall};
+use crate::scan::{hit_circle, hit_wall};
 use crate::store::Store;
 use sense::{Pose, PICTURE_HEIGHT, PICTURE_WIDTH, VIEW_ANGLE};
 
@@ -46,7 +46,7 @@ pub fn picture(pose: &Pose, store: &Store, people: &[&Person]) -> Vec<u8> {
                 }
             }
         };
-        let shelf = store.shelves.iter().filter_map(|r| hit_box(from, dir, r)).reduce(f64::min);
+        let shelf = store.shelves.iter().filter_map(|r| r.hit(from, dir)).reduce(f64::min);
         let wall = hit_wall(from, dir, store.size) / length;
         let back = shelf.map_or(wall, |d| d / length).max(0.05);
         fill(EYE, WALL * 9.0, 0.5, CEILING);
@@ -67,7 +67,7 @@ pub fn picture(pose: &Pose, store: &Store, people: &[&Person]) -> Vec<u8> {
             }
         }
         for r in &store.checkouts {
-            if let Some(d) = hit_box(from, dir, r) {
+            if let Some(d) = r.hit(from, dir) {
                 things.push((d / length, Thing::Checkout));
             }
         }

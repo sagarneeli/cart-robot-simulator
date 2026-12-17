@@ -13,3 +13,7 @@ serde_json = "1"
 [[bench]]
 name = "step"
 harness = false
+
+[[bench]]
+name = "plan"
+harness = false

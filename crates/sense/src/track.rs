@@ -37,13 +37,21 @@ struct Filter {
     /// Uncertainty of position, of both together, and of velocity.
     p: [f64; 3],
     colors: [f32; 12],
-    /// Decisions since the last sighting.
+    /// Decisions since the last sighting, by any sensor and by the camera.
     unseen: u32,
+    camera: u32,
 }
 
 impl Filter {
     fn new(position: Vec2, colors: [f32; 12]) -> Filter {
-        Filter { position, velocity: Vec2::default(), p: [0.05, 0.0, 1.0], colors, unseen: 0 }
+        Filter {
+            position,
+            velocity: Vec2::default(),
+            p: [0.05, 0.0, 1.0],
+            colors,
+            unseen: 0,
+            camera: 0,
+        }
     }
 
     fn predict(&mut self) {
@@ -55,11 +63,12 @@ impl Filter {
             b + t * c + q * t.powi(3) / 2.0,
             c + q * t * t,
         ];
-        if self.unseen > 3 {
+        if self.unseen > 8 {
             // Nobody walks on blindly for long, so let the guess come to rest.
-            self.velocity = self.velocity * 0.94;
+            self.velocity = self.velocity * 0.95;
         }
         self.unseen += 1;
+        self.camera += 1;
     }
 
     fn correct(&mut self, seen: Vec2, spread: f64) {
@@ -93,6 +102,12 @@ impl Tracker {
     }
 
     pub fn update(&mut self, o: &Observation, pose: Pose) -> Track {
+        self.update_with(o, pose, &[])
+    }
+
+    /// `shapes` are person-sized things the scanner sees. They keep hold of a
+    /// shopper who walks past the cart, for a few seconds without the camera.
+    pub fn update_with(&mut self, o: &Observation, pose: Pose, shapes: &[Vec2]) -> Track {
         let from = pose.mount();
         let seen: Vec<(Vec2, f64, &[f32; 12])> = o
             .detections
@@ -147,14 +162,29 @@ impl Tracker {
             if who > 0 {
                 let f = &mut self.others[who - 1];
                 f.correct(at, spread);
+                f.camera = 0;
                 for (c, n) in f.colors.iter_mut().zip(colors) {
                     *c += 0.2 * (n - *c);
                 }
             } else {
                 match &mut self.shopper {
-                    Some(f) if f.unseen < 15 => f.correct(at, spread),
+                    Some(f) if f.unseen < 15 => {
+                        f.correct(at, spread);
+                        f.camera = 0;
+                    }
                     found => *found = Some(Filter::new(at, self.colors)),
                 }
+            }
+        }
+        if let Some(f) = self.shopper.as_mut().filter(|f| f.unseen > 0 && f.camera < 40) {
+            let off = |p: &Vec2| (*p - f.position).length();
+            let best = shapes.iter().copied().min_by(|a, b| off(a).total_cmp(&off(b)));
+            let mine = |p: &Vec2| {
+                off(p) < 0.3 + 0.1 * f.unseen.min(5) as f64
+                    && self.others.iter().all(|o| (o.position - *p).length() > off(p))
+            };
+            if let Some(p) = best.filter(mine) {
+                f.correct(p, 0.1);
             }
         }
         self.others.retain(|f| f.unseen < 15);

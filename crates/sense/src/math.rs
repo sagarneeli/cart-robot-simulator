@@ -88,6 +88,24 @@ impl Rect {
     pub fn distance(&self, p: Vec2) -> f64 {
         (p - self.nearest(p)).length()
     }
+    /// How far along a ray it first enters the box.
+    pub fn hit(&self, from: Vec2, dir: Vec2) -> Option<f64> {
+        let (mut near, mut far) = (0.0f64, f64::MAX);
+        let axes =
+            [(from.x, dir.x, self.min.x, self.max.x), (from.y, dir.y, self.min.y, self.max.y)];
+        for (o, d, low, high) in axes {
+            if d.abs() < 1e-12 {
+                if o < low || o > high {
+                    return None;
+                }
+                continue;
+            }
+            let (a, b) = ((low - o) / d, (high - o) / d);
+            near = near.max(a.min(b));
+            far = far.min(a.max(b));
+        }
+        (near <= far).then_some(near)
+    }
     pub fn contains(&self, p: Vec2) -> bool {
         self.nearest(p) == p
     }

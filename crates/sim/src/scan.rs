@@ -3,24 +3,6 @@
 use crate::math::{Rect, Vec2};
 use sense::SCAN_RANGE;
 
-/// Where a ray first enters a box.
-pub fn hit_box(from: Vec2, dir: Vec2, r: &Rect) -> Option<f64> {
-    let (mut near, mut far) = (0.0f64, f64::MAX);
-    for (o, d, low, high) in [(from.x, dir.x, r.min.x, r.max.x), (from.y, dir.y, r.min.y, r.max.y)]
-    {
-        if d.abs() < 1e-12 {
-            if o < low || o > high {
-                return None;
-            }
-            continue;
-        }
-        let (a, b) = ((low - o) / d, (high - o) / d);
-        near = near.max(a.min(b));
-        far = far.min(a.max(b));
-    }
-    (near <= far).then_some(near)
-}
-
 pub fn hit_circle(from: Vec2, dir: Vec2, center: Vec2, radius: f64) -> Option<f64> {
     let d = center - from;
     let along = d.dot(dir);
@@ -55,7 +37,7 @@ pub fn distances(
             let dir = Vec2::from_angle(*a);
             let mut d = hit_wall(from, dir, size).min(SCAN_RANGE);
             for b in &boxes {
-                d = hit_box(from, dir, b).map_or(d, |h| d.min(h));
+                d = b.hit(from, dir).map_or(d, |h| d.min(h));
             }
             for (p, r) in people {
                 d = hit_circle(from, dir, *p, *r).map_or(d, |h| d.min(h));

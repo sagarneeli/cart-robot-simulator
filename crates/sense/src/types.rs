@@ -98,3 +98,8 @@ pub struct FloorPlan {
 pub fn ray_angle(i: usize) -> f64 {
     ((i as f64 + 0.5) / RAYS as f64 - 0.5) * SCAN_ANGLE
 }
+
+/// The cart's outline, seen from its center.
+pub fn cart_body() -> Rect {
+    Rect::new(-CART_LENGTH / 2.0, -CART_WIDTH / 2.0, CART_LENGTH, CART_WIDTH)
+}
