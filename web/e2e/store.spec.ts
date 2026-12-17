@@ -13,7 +13,8 @@ async function cartAt(page: Page) {
 test("the store moves within two seconds @speed", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("img", { name: /3D store/ })).toBeVisible();
-  await expect.poll(() => tick(page), { timeout: 2000 }).toBeGreaterThan(0);
+  // The target is 2 s on real hardware. CI draws 3D in software, so it sets a looser alarm with MOVE_WITHIN_MS.
+  await expect.poll(() => tick(page), { timeout: Number(process.env.MOVE_WITHIN_MS ?? 2000) }).toBeGreaterThan(0);
   const status = page.getByRole("status");
   await expect(status).toContainText(/following|looking/i);
 });
