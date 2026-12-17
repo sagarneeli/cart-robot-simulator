@@ -34,10 +34,12 @@ export default function Camera() {
   const [problem, setProblem] = useState("");
   const [following, setFollowingState] = useState(false);
   const [reading, setReading] = useState<Reading>({ people: 0, searching: false, fps: 0 });
+  const [turned, setTurned] = useState(false);
 
   const setFollowing = (on: boolean) => {
     live.current.following = on;
     setFollowingState(on);
+    if (on) setTurned(false);
   };
 
   useEffect(() => () => stop.current(), []);
@@ -47,6 +49,7 @@ export default function Camera() {
     setSource(kind);
     setProblem("");
     setFollowing(false);
+    setTurned(false);
     live.current = { ...live.current, cal: GUESS[kind], lock: undefined, pose: { x: 0, y: 0, heading: 0 } };
     setState("loading");
     const v = video.current!;
@@ -97,6 +100,16 @@ export default function Camera() {
     if (stopped) return;
     setState("running");
 
+    // A turned phone swaps the picture's width and height, so the distance tuning and the angles no longer hold.
+    let wide = v.videoWidth >= v.videoHeight;
+    v.addEventListener("resize", () => {
+      if (stopped || !v.videoWidth || v.videoWidth >= v.videoHeight === wide) return;
+      wide = !wide;
+      setFollowing(false);
+      live.current.cal = GUESS[kind];
+      setTurned(true);
+    });
+
     let busy = false;
     let frames = 0;
     let fps = 0;
@@ -140,7 +153,9 @@ export default function Camera() {
   }
 
   const calibrate = () => {
-    if (reading.target) live.current.cal = reading.target.heightRatio;
+    if (!reading.target) return;
+    live.current.cal = reading.target.heightRatio;
+    setTurned(false);
   };
 
   const status = !reading.target ? (reading.searching ? "Looking for you again" : "No one in view") : following ? "Following" : "Paused";
@@ -230,6 +245,7 @@ export default function Camera() {
               </>
             )}
           </div>
+          {turned && <p role="status">The phone turned, so the cart paused. Stand about 2 m away, press "I'm 2 m away", then Follow.</p>}
           <p className="hint">Raise one arm to follow, both arms to pause. Distance is an estimate; stand about 2 m away and press "I'm 2 m away" to tune it.</p>
           <canvas ref={floor} className="floor" role="img" aria-label="Top-down view of the cart and the person it follows" />
           {source === "sample" && (

@@ -50,6 +50,21 @@ test.describe("with the test pattern camera", () => {
     await expect(screen(page)).toHaveAttribute("data-following", "false");
   });
 
+  test("turning the phone pauses the cart and asks to re-tune the distance", async ({ page }) => {
+    await start(page);
+    await page.getByRole("button", { name: "Follow", exact: true }).click();
+    await expect(screen(page)).toHaveAttribute("data-following", "true");
+    // Chromium's fake camera cannot rotate, so swap the picture's shape the way a turned phone does.
+    await page.locator("video").evaluate((v: HTMLVideoElement) => {
+      const [w, h] = [v.videoWidth, v.videoHeight];
+      Object.defineProperty(v, "videoWidth", { get: () => h });
+      Object.defineProperty(v, "videoHeight", { get: () => w });
+      v.dispatchEvent(new Event("resize"));
+    });
+    await expect(screen(page)).toHaveAttribute("data-following", "false");
+    await expect(page.getByText(/phone turned/i)).toBeVisible();
+  });
+
   test("turning the phone keeps the picture upright", async ({ page }, info) => {
     test.skip(info.project.name !== "phone", "phones only");
     await start(page);
